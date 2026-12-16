@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PhytoLab — подбор растительного сырья для натуральной косметики по типу кожи, чек-лист безопасности и избранное.">
+  <title>PhytoLab — растительное сырьё для натуральной косметики</title>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('phytoTheme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EEE3;
+      --accent: #1FBF5C;
+      --accent-light: #5CE28E;
+      --accent-dark: #16803E;
+      --accent-text: #147A3A;
+      --accent-bright: #3CE07A;
+      --accent-neon: #52FF92;
+      --warm: #FFB830;
+      --warm-light: #FFD06B;
+      --warm-neon: #FFC94D;
+      --magenta: #E85DC4;
+      --text: #1F2A20;
+      --muted: #5B6B5D;
+      --border: #E3DECF;
+      --danger: #E83A2C;
+      --warn: #FFA100;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 1px 2px rgba(31, 191, 92, .08), 0 4px 12px rgba(31, 191, 92, .08);
+      --shadow-lg: 0 14px 40px rgba(31, 191, 92, .22);
+      --shadow-accent: 0 8px 26px rgba(31, 191, 92, .40);
+      --shadow-glow: 0 0 24px rgba(60, 224, 122, .55);
+      --shadow-warm: 0 8px 26px rgba(255, 184, 48, .40);
+      --grad-primary: linear-gradient(135deg, #3CE07A 0%, #1FBF5C 50%, #16803E 100%);
+      --grad-primary-hover: linear-gradient(135deg, #1FBF5C 0%, #16803E 100%);
+      --grad-hero:
+        radial-gradient(120% 140% at 8% 0%, #C8F5D6 0%, rgba(250, 248, 243, 0) 55%),
+        radial-gradient(90% 100% at 100% 20%, #FFE9A8 0%, rgba(250, 248, 243, 0) 55%),
+        radial-gradient(80% 90% at 50% 100%, #D6F0DC 0%, rgba(250, 248, 243, 0) 60%);
+      --grad-title: linear-gradient(120deg, #16803E 0%, #1FBF5C 30%, #FFB830 70%, #E85DC4 100%);
+      --grad-chip-active: linear-gradient(135deg, #3CE07A 0%, #1FBF5C 50%, #16803E 100%);
+      --grad-warm: linear-gradient(135deg, #FFD06B 0%, #FFB830 100%);
+      --container: 1160px;
+      --header-h: 68px;
+      --t: 220ms cubic-bezier(.4, 0, .2, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0A120B;
+      --surface: #142018;
+      --surface-alt: #1D2C20;
+      --accent: #3CE07A;
+      --accent-light: #6EE89B;
+      --accent-dark: #0F3A1E;
+      --accent-text: #6EE89B;
+      --accent-bright: #52FF92;
+      --accent-neon: #6EFFA3;
+      --warm: #FFC94D;
+      --warm-light: #FFE08A;
+      --warm-neon: #FFD66B;
+      --magenta: #F07FD4;
+      --text: #EAF3EB;
+      --muted: #9DB09E;
+      --border: #2A3A2E;
+      --danger: #FF7A6B;
+      --warn: #FFB830;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.32);
+      --shadow-lg: 0 14px 40px rgba(0,0,0,.55);
+      --shadow-accent: 0 8px 30px rgba(60, 224, 122, .55);
+      --shadow-glow: 0 0 28px rgba(60, 224, 122, .65);
+      --shadow-warm: 0 8px 30px rgba(255, 201, 77, .50);
+      --grad-primary: linear-gradient(135deg, #3CE07A 0%, #1FBF5C 50%, #147A3A 100%);
+      --grad-primary-hover: linear-gradient(135deg, #1FBF5C 0%, #0F3A1E 100%);
+      --grad-hero:
+        radial-gradient(120% 140% at 8% 0%, #163A22 0%, rgba(10, 18, 11, 0) 58%),
+        radial-gradient(90% 100% at 100% 20%, #4A3416 0%, rgba(10, 18, 11, 0) 58%),
+        radial-gradient(80% 90% at 50% 100%, #163A22 0%, rgba(10, 18, 11, 0) 60%);
+      --grad-title: linear-gradient(120deg, #6EE89B 0%, #3CE07A 30%, #FFC94D 70%, #F07FD4 100%);
+      --grad-chip-active: linear-gradient(135deg, #52FF92 0%, #1FBF5C 50%, #147A3A 100%);
+      --grad-warm: linear-gradient(135deg, #FFE08A 0%, #FFC94D 100%);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.6;
+      color: var(--text); background: var(--bg);
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color .3s ease, color .3s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+    .bg-orb {
+      position: absolute; border-radius: 50%; filter: blur(70px); opacity: .7;
+      animation: orbFloat var(--dur, 22s) ease-in-out var(--delay, 0s) infinite;
+      will-change: transform;
+    }
+    .bg-orb--1 { top: -160px; right: -100px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(60, 224, 122, .55), transparent 70%); --dur: 24s; }
+    .bg-orb--2 { bottom: -180px; left: -140px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(255, 184, 48, .45), transparent 70%); --dur: 28s; --delay: -8s; }
+    .bg-orb--3 { top: 40%; left: 45%; width: 320px; height: 320px; background: radial-gradient(circle, rgba(232, 93, 196, .28), transparent 70%); --dur: 32s; --delay: -14s; }
+    .bg-orb--4 { top: 15%; left: 20%; width: 240px; height: 240px; background: radial-gradient(circle, rgba(82, 255, 146, .32), transparent 70%); --dur: 26s; --delay: -4s; }
+    [data-theme="dark"] .bg-orb--1 { background: radial-gradient(circle, rgba(60, 224, 122, .40), transparent 70%); opacity: .55; }
+    [data-theme="dark"] .bg-orb--2 { background: radial-gradient(circle, rgba(255, 184, 48, .30), transparent 70%); opacity: .55; }
+    [data-theme="dark"] .bg-orb--3 { background: radial-gradient(circle, rgba(232, 93, 196, .22), transparent 70%); opacity: .50; }
+    [data-theme="dark"] .bg-orb--4 { background: radial-gradient(circle, rgba(82, 255, 146, .28), transparent 70%); opacity: .50; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.08); }
+      66% { transform: translate(-30px, 40px) scale(.95); }
+    }
+
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 .6em; color: var(--text); }
+    p { margin: 0 0 1em; }
+    a { color: var(--accent-text); }
+    [id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: 1rem; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 200;
+      background: var(--accent); color: #fff; padding: .75rem 1.1rem;
+      border-radius: 0 0 var(--radius-sm) 0; text-decoration: none; font-weight: 600;
+    }
+    .skip-link:focus { left: 0; }
+    :focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; border-radius: 6px; }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--surface-alt); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-bright), var(--accent), var(--warm));
+      border-radius: 10px;
+      border: 2px solid var(--surface-alt);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    .js-reveal [data-reveal] {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+      transition-delay: var(--delay, 0s);
+    }
+    .js-reveal [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    .js-reveal .card[data-reveal] {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(calc(28px + var(--ty-hover, 0px)));
+      transition: opacity .8s var(--ease-out), transform .35s ease-out, box-shadow .35s ease, border-color .35s ease;
+      transition-delay: var(--delay, 0s), 0s, 0s, 0s;
+    }
+    .js-reveal .card[data-reveal].is-visible {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty-hover, 0px));
+    }
+
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    @supports not (background: color-mix(in srgb, red 50%, blue)) {
+      .header { background: var(--bg); }
+    }
+    .header__inner {
+      display: flex; align-items: center;
+      gap: .5rem .75rem;
+      min-height: var(--header-h); padding-block: .5rem;
+      flex-wrap: nowrap;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: .5rem;
+      text-decoration: none; color: var(--accent-text);
+      font-family: Georgia, serif; font-weight: 700; font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .logo__mark {
+      width: 1.6rem; height: 1.6rem; flex-shrink: 0; display: block;
+      filter: drop-shadow(0 2px 8px rgba(31, 191, 92, .55));
+      transform-origin: center;
+      transition: transform var(--t), filter var(--t);
+    }
+    .logo__mark.is-wiggling { animation: wiggle 0.6s ease; }
+    .header__right { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+    .header__controls { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
+    .nav { display: flex; flex-wrap: wrap; gap: .15rem; }
+    .nav__link {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .4rem .65rem; border-radius: 999px;
+      font-size: .82rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      transition: background var(--t), color var(--t);
+      position: relative;
+    }
+    .nav__link::after {
+      content: ""; position: absolute;
+      left: 1rem; right: 1rem; bottom: .25rem;
+      height: 2px; background: var(--grad-warm); border-radius: 2px;
+      transform: scaleX(0); transform-origin: center;
+      transition: transform .3s var(--ease-out);
+    }
+    .nav__link:hover { background: var(--surface-alt); color: var(--accent-text); }
+    .nav__link:hover::after { transform: scaleX(1); }
+    .badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 1.35rem; height: 1.35rem; padding: 0 .3rem;
+      border-radius: 999px; background: var(--grad-primary); color: #fff;
+      font-size: .72rem; font-weight: 700; font-family: system-ui, sans-serif; line-height: 1;
+      box-shadow: 0 2px 10px rgba(31, 191, 92, .55);
+      animation: badgeBreath 2.4s ease-in-out infinite;
+    }
+    .badge.is-bump { animation: bump 380ms ease; }
+    @keyframes badgeBreath {
+      0%, 100% { box-shadow: 0 2px 10px rgba(31, 191, 92, .55); }
+      50% { box-shadow: 0 2px 18px rgba(31, 191, 92, .85), 0 0 0 4px rgba(31, 191, 92, .18); }
+    }
+
+    .theme-toggle {
+      display: grid; place-items: center;
+      width: 2.4rem; height: 2.4rem; padding: 0;
+      border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface); color: var(--accent-text); cursor: pointer;
+      transition: background var(--t), border-color var(--t), transform var(--t), box-shadow var(--t);
+      flex-shrink: 0; position: relative; overflow: hidden;
+    }
+    .theme-toggle:hover {
+      background: var(--surface-alt); border-color: var(--accent-light);
+      transform: rotate(15deg) scale(1.08); box-shadow: var(--shadow-glow);
+    }
+    .theme-toggle svg { width: 1.2rem; height: 1.2rem; display: block; position: relative; z-index: 1; }
+    .theme-toggle__icon--sun { display: none; color: var(--warm-neon); filter: drop-shadow(0 0 6px rgba(255, 200, 77, .7)); }
+    .theme-toggle__icon--moon { display: block; color: var(--accent-text); }
+    [data-theme="dark"] .theme-toggle__icon--sun { display: block; }
+    [data-theme="dark"] .theme-toggle__icon--moon { display: none; }
+
+    .nav-toggle {
+      display: none; flex-direction: column; justify-content: center; gap: 4px;
+      width: 2.4rem; height: 2.4rem; padding: .55rem .5rem;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); cursor: pointer; flex-shrink: 0;
+    }
+    .nav-toggle span {
+      display: block; height: 2px; width: 100%;
+      background: var(--accent-text); border-radius: 2px;
+      transition: transform var(--t), opacity var(--t);
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .hero {
+      padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+      background: var(--grad-hero), var(--bg);
+      position: relative; overflow: hidden; isolation: isolate;
+    }
+    .hero-leaves { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .hero-leaf {
+      position: absolute; left: var(--x); top: var(--y);
+      width: var(--size); height: var(--size);
+      opacity: var(--opacity, .55);
+      transition: transform .4s ease-out;
+      will-change: transform;
+    }
+    .hero-leaf__inner {
+      width: 100%; height: 100%;
+      animation: leafFloat var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+      color: var(--color);
+    }
+    .hero-leaf svg {
+      width: 100%; height: 100%; display: block;
+      filter: drop-shadow(0 4px 12px rgba(31, 191, 92, .35));
+    }
+    .hero-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .sparkle {
+      position: absolute; width: var(--size); height: var(--size);
+      left: var(--x); top: var(--y); border-radius: 50%;
+      background: radial-gradient(circle, var(--color) 0%, transparent 70%);
+      animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(.4); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    .hero__inner { max-width: 780px; position: relative; z-index: 1; }
+
+    .hero-brand {
+      display: flex; align-items: center; gap: .75rem;
+      margin: 0 0 .3rem; flex-wrap: wrap; position: relative;
+    }
+    .hero-brand__icon {
+      width: clamp(2.4rem, 5.5vw, 3.4rem);
+      height: clamp(2.4rem, 5.5vw, 3.4rem);
+      flex-shrink: 0; opacity: 0;
+      transform: scale(0) rotate(-180deg);
+      animation: brandIconIn .8s var(--ease-out) .05s forwards;
+      filter: drop-shadow(0 8px 20px rgba(31, 191, 92, .55));
+    }
+    .hero-brand__icon svg {
+      display: block; width: 100%; height: 100%;
+      animation: brandIconFloat 5s ease-in-out 1.5s infinite;
+    }
+    .hero-brand__name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 8vw, 4.5rem);
+      line-height: .95;
+      letter-spacing: -.025em;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      background: var(--grad-title);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: titleShimmer 5s ease-in-out infinite;
+    }
+    .hero-brand__char {
+      display: inline-block; opacity: 0;
+      transform: translateY(50px) rotateX(-60deg) scale(.5);
+      animation: brandCharIn .65s var(--ease-out) forwards;
+      animation-delay: var(--cd, 0ms);
+      will-change: transform, opacity;
+    }
+    .hero-brand__tag {
+      display: block;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .3em; text-transform: uppercase;
+      color: var(--accent-text);
+      margin: 0 0 1.4rem;
+      opacity: 0; transform: translateY(10px);
+      animation: fadeInUp .6s var(--ease-out) .55s forwards;
+      position: relative; padding-left: 2rem;
+    }
+    .hero-brand__tag::before {
+      content: ""; position: absolute;
+      left: 0; top: 50%;
+      width: 1.4rem; height: 2px;
+      background: var(--grad-warm);
+      transform-origin: left;
+      transform: translateY(-50%) scaleX(0);
+      animation: lineGrow .6s var(--ease-out) .7s forwards;
+      box-shadow: 0 0 8px rgba(255, 184, 48, .55);
+    }
+
+    @keyframes brandIconIn {
+      0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+      70% { opacity: 1; transform: scale(1.15) rotate(10deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    @keyframes brandIconFloat {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+    @keyframes brandCharIn {
+      0% { opacity: 0; transform: translateY(50px) rotateX(-60deg) scale(.5); }
+      60% { opacity: 1; transform: translateY(-6px) rotateX(10deg) scale(1.05); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+    }
+    @keyframes lineGrow {
+      to { transform: translateY(-50%) scaleX(1); }
+    }
+
+    .hero__eyebrow {
+      display: inline-block;
+      margin-bottom: .85rem; padding: .3rem .85rem;
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: #fff;
+      background: var(--grad-primary);
+      background-size: 200% 100%;
+      border-radius: 999px;
+      box-shadow: var(--shadow-accent), 0 0 16px rgba(60, 224, 122, .4);
+      animation: badgeIn .6s var(--ease-out) .95s both, gradientShift 4s ease-in-out infinite;
+    }
+    .hero__title {
+      font-size: clamp(1.9rem, 5.5vw, 3rem);
+      background: var(--grad-title);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: .5em;
+      animation: titleShimmer 6s ease-in-out infinite;
+    }
+    .hero__title .char {
+      display: inline-block; opacity: 0;
+      transform: translateY(22px) rotateX(-40deg);
+      animation: charIn .5s var(--ease-out) forwards;
+      animation-delay: var(--cd, 0ms);
+    }
+    @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+      .hero__title { color: var(--accent-text); -webkit-text-fill-color: currentColor; }
+    }
+    .hero__lead {
+      font-size: clamp(1rem, 2.2vw, 1.1rem);
+      color: var(--muted); max-width: 62ch; margin-bottom: 1.8rem;
+      animation: fadeInUp .7s var(--ease-out) 1.25s backwards;
+    }
+    .hero .btn--primary {
+      animation:
+        fadeInUp .7s var(--ease-out) 1.5s both,
+        btnPulse 2.4s ease-in-out 2.2s infinite;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: .5rem; font: inherit; font-weight: 700; cursor: pointer;
+      padding: .85rem 1.6rem; border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background var(--t), color var(--t), border-color var(--t),
+                  transform var(--t), box-shadow var(--t);
+      position: relative; overflow: hidden; isolation: isolate;
+    }
+    .btn--primary {
+      background: var(--grad-primary);
+      background-size: 200% 100%;
+      color: #fff;
+      box-shadow: var(--shadow-accent), 0 0 0 0 rgba(60, 224, 122, .6);
+      animation: btnPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: var(--shadow-accent), 0 0 0 0 rgba(60, 224, 122, .55); }
+      50% { box-shadow: var(--shadow-accent), 0 0 0 12px rgba(60, 224, 122, 0); }
+    }
+    .btn--primary:hover {
+      background-position: 100% 0;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(31, 191, 92, .55), 0 0 0 0 rgba(60, 224, 122, 0);
+      animation-play-state: paused;
+    }
+    .btn--primary:active { transform: translateY(-1px); }
+    .btn--ghost { background: transparent; color: var(--accent-text); border-color: var(--border); }
+    .btn--ghost:hover { background: var(--surface); border-color: var(--accent-light); box-shadow: var(--shadow-glow); }
+    .btn--ghost:disabled { opacity: .45; cursor: not-allowed; border-color: var(--border); }
+    .btn--ghost:disabled:hover { background: transparent; box-shadow: none; }
+
+    .ripple {
+      position: absolute; border-radius: 50%;
+      background: rgba(255, 255, 255, .5);
+      transform: scale(0); animation: rippleAnim .7s ease-out;
+      pointer-events: none; z-index: 0;
+    }
+    [data-theme="dark"] .btn--ghost .ripple,
+    .btn--ghost .ripple, .chip .ripple, .card__fav .ripple,
+    .theme-toggle .ripple, .nav-toggle .ripple {
+      background: rgba(31, 191, 92, .3);
+    }
+    .btn--primary .ripple, .card__fav.is-active .ripple {
+      background: rgba(255, 255, 255, .6);
+    }
+
+    .section { padding: clamp(2.5rem, 6vw, 4rem) 0; position: relative; }
+    .section--alt { background: var(--surface-alt); position: relative; }
+    .section--alt::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(60% 80% at 0% 0%, rgba(31, 191, 92, .14), transparent 60%),
+        radial-gradient(60% 80% at 100% 100%, rgba(255, 184, 48, .14), transparent 60%);
+      pointer-events: none;
+    }
+    .section--alt > .container { position: relative; z-index: 1; }
+    .section__head { max-width: 72ch; margin-bottom: 1.75rem; position: relative; }
+    .section__title {
+      font-size: clamp(1.5rem, 3.6vw, 2rem); position: relative;
+      background: var(--grad-title);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      animation: titleShimmer 7s ease-in-out infinite;
+    }
+    .section__title::after {
+      content: ""; display: block;
+      width: 90px; height: 5px;
+      background: linear-gradient(90deg, var(--accent-bright), var(--warm), var(--magenta));
+      background-size: 200% 100%; border-radius: 3px;
+      margin-top: .7rem; transform: scaleX(0); transform-origin: left;
+      transition: transform .9s var(--ease-out) .2s;
+      animation: gradientShift 3s ease-in-out infinite;
+      box-shadow: 0 0 14px rgba(60, 224, 122, .5);
+    }
+    .section__head.is-visible .section__title::after { transform: scaleX(1); }
+    .section__subtitle { color: var(--muted); margin-bottom: 0; }
+
+    .filters {
+      display: grid; gap: 1.25rem;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      margin-bottom: 1.5rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+      position: relative; overflow: hidden;
+    }
+    .filters::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(31, 191, 92, .08) 0%, transparent 40%, rgba(255, 184, 48, .08) 100%);
+      pointer-events: none;
+    }
+    .filters::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+      transform: translateX(-100%);
+      animation: cardShimmer 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    [data-theme="dark"] .filters::after {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+    }
+    .filters > * { position: relative; z-index: 1; }
+    .filters__legend {
+      font-family: system-ui, sans-serif;
+      font-size: .74rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent-text); margin-bottom: .8rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chip {
+      font: inherit; font-size: .85rem; font-weight: 500; cursor: pointer;
+      padding: .5rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      transition: background var(--t), border-color var(--t), color var(--t),
+                  box-shadow var(--t), transform var(--t);
+      position: relative; overflow: hidden;
+    }
+    .chip:hover {
+      border-color: var(--accent-light); color: var(--accent-text);
+      transform: translateY(-2px) rotate(-1deg);
+      box-shadow: 0 6px 14px rgba(31, 191, 92, .25), 0 0 14px rgba(31, 191, 92, .3);
+    }
+    .chip.is-active {
+      background: var(--grad-chip-active);
+      background-size: 200% 100%;
+      border-color: transparent; color: #fff;
+      box-shadow: var(--shadow-accent), 0 0 18px rgba(60, 224, 122, .55);
+      animation: chipActiveShimmer 2.5s ease-in-out infinite;
+    }
+    @keyframes chipActiveShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .checks { display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
+    .check {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .45rem .9rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg);
+      font-size: .85rem; cursor: pointer; user-select: none;
+      transition: background var(--t), border-color var(--t), color var(--t),
+                  transform var(--t), box-shadow var(--t);
+    }
+    .check:hover {
+      border-color: var(--accent-light); transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(31, 191, 92, .2);
+    }
+    .check input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    .check.is-checked {
+      background: linear-gradient(135deg, #C8F5D6 0%, #A8EDC0 100%);
+      border-color: var(--accent-bright); color: var(--accent-text); font-weight: 700;
+      box-shadow: 0 4px 14px rgba(31, 191, 92, .35), 0 0 14px rgba(60, 224, 122, .45);
+    }
+    [data-theme="dark"] .check.is-checked {
+      background: linear-gradient(135deg, #1A4528 0%, #1F5632 100%);
+    }
+
+    .results-info { font-size: .85rem; color: var(--muted); margin: 0 0 1.1rem; }
+    .results-info strong {
+      color: var(--accent-text); font-size: 1.25em;
+      font-variant-numeric: tabular-nums;
+      display: inline-block; min-width: 1.4em; text-align: right;
+      text-shadow: 0 0 12px rgba(31, 191, 92, .35);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem; }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm);
+      overflow: hidden; position: relative;
+      transform-style: preserve-3d; will-change: transform;
+      transition: box-shadow var(--t), border-color var(--t);
+    }
+    .card::after {
+      content: ""; position: absolute; inset: -2px; border-radius: inherit;
+      background: conic-gradient(from 0deg, var(--accent-bright), var(--warm), var(--magenta), var(--accent), var(--accent-bright));
+      opacity: 0; transition: opacity .35s ease; z-index: -1;
+      animation: conicSpin 4s linear infinite; filter: blur(10px);
+    }
+    .card:hover::after { opacity: .85; }
+    @keyframes conicSpin { to { transform: rotate(360deg); } }
+    .card::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(31, 191, 92, .08) 0%, rgba(255, 184, 48, .06) 100%);
+      opacity: 0; transition: opacity var(--t);
+      pointer-events: none; z-index: 1; border-radius: inherit;
+    }
+    .card:hover {
+      --ty-hover: -8px;
+      box-shadow: var(--shadow-lg), 0 0 24px rgba(60, 224, 122, .35);
+      border-color: var(--accent-light);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card__media {
+      position: relative; aspect-ratio: 200 / 140;
+      background: linear-gradient(135deg, #DFF5E6 0%, #B8ECD0 100%);
+      overflow: hidden; flex-shrink: 0;
+    }
+    [data-theme="dark"] .card__media,
+    [data-theme="dark"] .fav-item__thumb {
+      background: linear-gradient(135deg, #1A3A25 0%, #254A30 100%);
+    }
+    .card__media-fallback, .card__media img {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    .card__media-fallback svg { display: block; width: 100%; height: 100%; }
+    .card__media img {
+      object-fit: cover;
+      transition: opacity .35s ease, transform .7s var(--ease-out), filter .5s ease;
+    }
+    .card:hover .card__media img {
+      transform: scale(1.1) rotate(-1.5deg);
+      filter: saturate(1.15) brightness(1.05);
+    }
+
+    .card__body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 1.25rem 1.25rem; position: relative; z-index: 2; }
+    .card__title { font-size: 1.1rem; margin: 0 0 .4rem; color: var(--accent-text); transition: color var(--t); }
+    .card:hover .card__title { color: var(--accent); }
+    .card__desc { font-size: .88rem; color: var(--muted); margin: 0 0 .9rem; }
+    .card__tags { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: auto 0 .9rem; padding: 0; }
+    .tag { font-size: .7rem; line-height: 1.4; padding: .22rem .55rem; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; font-weight: 600; }
+    .tag--skin { background: var(--surface-alt); border-color: var(--border); color: var(--muted); }
+    .tag--effect { background: linear-gradient(135deg, #C8F5D6 0%, #A8EDC0 100%); color: #0F5B2A; box-shadow: 0 2px 8px rgba(31, 191, 92, .2); }
+    [data-theme="dark"] .tag--effect { background: linear-gradient(135deg, #1A4528 0%, #1F5632 100%); color: var(--accent-light); }
+
+    .card__fav {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      width: 100%; padding: .65rem 1rem;
+      font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--bg); color: var(--accent-text);
+      transition: background var(--t), border-color var(--t), color var(--t), transform var(--t), box-shadow var(--t);
+      position: relative; overflow: hidden;
+    }
+    .card__fav:hover {
+      background: linear-gradient(135deg, #C8F5D6 0%, #A8EDC0 100%);
+      border-color: var(--accent-bright); transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(31, 191, 92, .35), 0 0 14px rgba(60, 224, 122, .45);
+    }
+    [data-theme="dark"] .card__fav:hover {
+      background: linear-gradient(135deg, #1A4528 0%, #1F5632 100%);
+    }
+    .card__fav.is-active {
+      background: var(--grad-primary); background-size: 200% 100%;
+      border-color: transparent; color: #fff;
+      box-shadow: var(--shadow-accent), 0 0 20px rgba(60, 224, 122, .55);
+      animation: chipActiveShimmer 2.5s ease-in-out infinite;
+    }
+    .card__fav.is-active:hover { background: var(--grad-primary-hover); }
+    .card__fav-icon { width: 1.15rem; height: 1.15rem; flex-shrink: 0; display: block; position: relative; z-index: 1; }
+    .card__fav-icon path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transition: fill var(--t); }
+    .card__fav.is-active .card__fav-icon path { fill: currentColor; }
+    .card__fav.is-pulsing .card__fav-icon { animation: pulse 460ms ease; }
+    .card__fav-text { position: relative; z-index: 1; }
+
+    .empty {
+      padding: 2.5rem 1.25rem; text-align: center; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .empty__icon { width: 3.5rem; height: 3.5rem; margin: 0 auto .75rem; display: block; animation: softFloat 4s ease-in-out infinite; }
+    .empty__title { font-family: Georgia, serif; font-size: 1.15rem; color: var(--text); margin-bottom: .35rem; }
+    .empty__text { font-size: .88rem; margin: 0 auto; max-width: 46ch; }
+
+    .checklist { display: grid; gap: 1.5rem; }
+    .checklist__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+    .checklist__label {
+      position: relative; display: flex; align-items: flex-start; gap: .8rem;
+      padding: .85rem 1rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer;
+      transition: border-color var(--t), transform var(--t), box-shadow var(--t), background var(--t);
+    }
+    .checklist__label:hover {
+      border-color: var(--accent-light); transform: translateX(4px);
+      box-shadow: var(--shadow-sm), 0 0 12px rgba(60, 224, 122, .25);
+      background: var(--bg);
+    }
+    .checklist__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .checklist__box {
+      flex: 0 0 auto; width: 1.25rem; height: 1.25rem; margin-top: .18rem;
+      display: grid; place-items: center;
+      background: var(--surface); border: 2px solid var(--accent-light); border-radius: 6px;
+      transition: background var(--t), border-color var(--t), transform .25s var(--ease-out);
+    }
+    .checklist__box::after {
+      content: ""; width: .38rem; height: .68rem; margin-top: -2px;
+      border: solid #fff; border-width: 0 2px 2px 0;
+      transform: rotate(45deg) scale(0);
+      transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .checklist__input:checked + .checklist__box {
+      background: var(--grad-primary); border-color: var(--accent);
+      transform: scale(1.15); box-shadow: 0 0 12px rgba(60, 224, 122, .6);
+    }
+    .checklist__input:checked + .checklist__box::after { transform: rotate(45deg) scale(1); }
+    .checklist__input:focus-visible + .checklist__box { outline: 3px solid var(--accent-light); outline-offset: 2px; }
+    .checklist__text { font-size: .92rem; }
+    .checklist__panel {
+      padding: 1.5rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+    }
+    .checklist__panel::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(31, 191, 92, .08) 0%, transparent 50%, rgba(255, 184, 48, .08) 100%);
+      pointer-events: none;
+    }
+    .checklist__panel > * { position: relative; z-index: 1; }
+    .progress { height: 12px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: .8rem; box-shadow: inset 0 2px 4px rgba(0,0,0,.06); }
+    .progress__bar {
+      height: 100%; width: 0; border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-bright), var(--accent), var(--warm), var(--magenta));
+      background-size: 300% 100%;
+      transition: width 600ms var(--ease-out);
+      position: relative; overflow: hidden;
+      animation: progressGradient 3s ease-in-out infinite;
+      box-shadow: 0 0 16px rgba(60, 224, 122, .6);
+    }
+    @keyframes progressGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .progress__bar::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+      transform: translateX(-100%);
+      animation: progressShimmer 1.8s ease-in-out infinite;
+    }
+    .progress__text { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
+    .checklist__status {
+      font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700;
+      margin: 0 0 1.25rem; transition: color var(--t);
+    }
+    .checklist__status.is-safe { color: var(--accent); text-shadow: 0 0 12px rgba(31, 191, 92, .4); }
+    .checklist__status.is-warn { color: var(--warn); text-shadow: 0 0 12px rgba(255, 161, 0, .4); }
+    .checklist__status.is-danger { color: var(--danger); text-shadow: 0 0 12px rgba(232, 58, 44, .35); }
+
+    .fav-list { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .75rem; }
+    .fav-list:empty { margin-bottom: 1.25rem; }
+    .fav-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.15rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--t), box-shadow var(--t), transform var(--t);
+    }
+    .fav-item:hover {
+      border-color: var(--accent-light);
+      box-shadow: var(--shadow-lg), 0 0 22px rgba(60, 224, 122, .4);
+      transform: translateY(-3px);
+    }
+    .fav-item__thumb {
+      position: relative; flex: 0 0 84px; aspect-ratio: 200 / 140;
+      overflow: hidden; border-radius: 10px;
+      background: linear-gradient(135deg, #DFF5E6 0%, #B8ECD0 100%);
+    }
+    .fav-item__thumb .card__media-fallback, .fav-item__thumb img {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    .fav-item__thumb .card__media-fallback svg { display: block; width: 100%; height: 100%; }
+    .fav-item__thumb img { object-fit: cover; }
+    .fav-item__body { flex: 1 1 auto; min-width: 0; }
+    .fav-item__name { font-size: 1.02rem; margin: 0 0 .25rem; color: var(--accent-text); }
+    .fav-item__desc { font-size: .85rem; color: var(--muted); margin: 0; }
+
+    .btn--remove {
+      flex: 0 0 auto; width: 2rem; height: 2rem; padding: 0;
+      display: grid; place-items: center; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+      font-size: .85rem; line-height: 1; cursor: pointer;
+      transition: background var(--t), border-color var(--t), color var(--t), transform var(--t);
+    }
+    .btn--remove:hover { background: #FBEDEC; border-color: var(--danger); color: var(--danger); transform: rotate(90deg) scale(1.1); }
+    [data-theme="dark"] .btn--remove:hover { background: #3A2220; }
+
+    .footer {
+      padding: 2.5rem 0;
+      background: linear-gradient(135deg, #0F5B2A 0%, #0A3A1A 50%, #143020 100%);
+      background-size: 200% 200%; color: #E8EFE9; position: relative;
+      animation: gradientShift 10s ease-in-out infinite;
+    }
+    [data-theme="dark"] .footer {
+      background: linear-gradient(135deg, #0A2A15 0%, #061A0B 50%, #0A2010 100%);
+    }
+    .footer__inner { display: grid; gap: .9rem; max-width: 78ch; }
+    .footer p { margin: 0; font-size: .87rem; line-height: 1.65; }
+    .footer__disclaimer { font-size: .8rem; opacity: .72; }
+    .footer__copy { font-size: .78rem; opacity: .65; }
+
+    .toasts {
+      position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+      z-index: 100; display: flex; flex-direction: column; gap: .5rem;
+      width: min(92vw, 340px); pointer-events: none;
+    }
+    .toast {
+      padding: .75rem 1rem; border-radius: 12px;
+      background: linear-gradient(135deg, #1FBF5C 0%, #16803E 50%, #0F5B2A 100%);
+      background-size: 200% 100%; color: #fff;
+      font-size: .85rem; text-align: center;
+      box-shadow: var(--shadow-lg), 0 0 20px rgba(60, 224, 122, .35);
+      animation: toastIn 320ms var(--ease-out) both, gradientShift 3s ease-in-out infinite;
+      transition: opacity 250ms ease, transform 250ms ease;
+      border: 1px solid rgba(110, 232, 155, .5);
+      font-weight: 600;
+    }
+    .toast.is-hiding { opacity: 0; transform: translateY(8px); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes charIn {
+      from { opacity: 0; transform: translateY(22px) rotateX(-40deg); }
+      to { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+    @keyframes badgeIn {
+      from { opacity: 0; transform: translateY(-10px) scale(.8); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.35); }
+      70% { transform: scale(.92); }
+      100% { transform: scale(1); }
+    }
+    @keyframes bump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.45); }
+      100% { transform: scale(1); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(18px) scale(.94); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(2.8); opacity: 0; }
+    }
+    @keyframes leafFloat {
+      0%, 100% { transform: translateY(0) rotate(-10deg); }
+      50% { transform: translateY(-22px) rotate(10deg); }
+    }
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg) scale(1.12); }
+      50% { transform: rotate(18deg) scale(1.12); }
+      75% { transform: rotate(-10deg) scale(1.06); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes titleShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes progressShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes cardShimmer {
+      0%, 70% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @media (min-width: 480px) {
+      .nav__link { font-size: .86rem; padding: .45rem .75rem; }
+      .card__body { padding: 1.2rem 1.35rem 1.35rem; }
+      .fav-item { padding: 1.1rem 1.35rem; }
+      .fav-item__thumb { flex-basis: 96px; }
+    }
+    @media (min-width: 768px) {
+      .container { padding-inline: 1.5rem; }
+      .nav__link { font-size: .88rem; }
+      .filters { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+      .checklist__panel { padding: 1.75rem; }
+      .checklist__text { font-size: .95rem; }
+    }
+    @media (min-width: 1024px) {
+      :root { --header-h: 76px; }
+      .checklist { grid-template-columns: 1.7fr 1fr; align-items: start; gap: 2rem; }
+      .checklist__panel { position: sticky; top: calc(var(--header-h) + 1.25rem); }
+      .hero { padding-top: 4.5rem; }
+      .grid { gap: 1.35rem; }
+      .fav-item__thumb { flex-basis: 112px; }
+    }
+
+    @media (max-width: 767px) {
+      .nav-toggle { display: flex; }
+      .nav {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: .25rem;
+        padding: .75rem 1rem 1rem;
+        background: var(--surface); border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg); display: none; z-index: 60;
+      }
+      .nav.is-open { display: flex; }
+      .nav__link {
+        padding: .85rem 1rem; border-radius: 10px; font-size: .95rem;
+        justify-content: flex-start; width: 100%;
+        opacity: 0; transform: translateX(-20px);
+        transition: opacity .3s ease, transform .3s ease, background var(--t), color var(--t);
+      }
+      .nav.is-open .nav__link { opacity: 1; transform: translateX(0); }
+      .nav.is-open .nav__link:nth-child(1) { transition-delay: .05s; }
+      .nav.is-open .nav__link:nth-child(2) { transition-delay: .1s; }
+      .nav.is-open .nav__link:nth-child(3) { transition-delay: .15s; }
+      .nav.is-open .nav__link:nth-child(4) { transition-delay: .2s; }
+      .nav.is-open .nav__link:nth-child(5) { transition-delay: .25s; }
+      .nav__link--fav { margin-top: .25rem; }
+      .hero { padding-top: 2.5rem; }
+      .hero-leaf { --size: 34px !important; }
+      .sparkle { --size: 4px !important; }
+      .hero-brand__name { font-size: clamp(2.4rem, 12vw, 3.2rem); }
+      .hero-brand__tag { letter-spacing: .22em; font-size: .66rem; }
+      .card__body { padding: 1rem 1rem 1.1rem; }
+      .fav-item { flex-wrap: wrap; gap: .75rem; }
+      .fav-item__thumb { flex-basis: 72px; }
+      .fav-item__body { flex-basis: calc(100% - 72px - .75rem - 2rem - .75rem); }
+      .section { padding: 2rem 0; }
+      .toasts { bottom: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .js-reveal [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .hero__title .char { opacity: 1 !important; transform: none !important; }
+      .hero-brand__char { opacity: 1 !important; transform: none !important; }
+      .hero-brand__icon { opacity: 1 !important; transform: none !important; }
+      .hero-brand__tag { opacity: 1 !important; transform: none !important; }
+      .hero-brand__tag::before { transform: translateY(-50%) scaleX(1) !important; }
+    }
+
+    .card__media img:not(.is-loaded) { opacity: 0; }
+    .fav-item__thumb img:not(.is-loaded) { opacity: 0; }
+    .fav-item__thumb img { transition: opacity .5s ease; }
+
+    .skin-test { display: grid; gap: 1rem; }
+    .skin-test__progress {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    }
+    .skin-test__progress-text {
+      font-size: .82rem; font-weight: 700;
+      color: var(--accent-text); white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .skin-test__progress-bar {
+      flex: 1; height: 8px; background: var(--surface-alt);
+      border-radius: 999px; overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.06);
+    }
+    .skin-test__progress-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--accent-bright), var(--accent), var(--warm), var(--magenta));
+      background-size: 300% 100%; border-radius: inherit;
+      transition: width 500ms var(--ease-out);
+      animation: progressGradient 3s ease-in-out infinite;
+      box-shadow: 0 0 12px rgba(60, 224, 122, .55);
+    }
+    .skin-test__questions { display: grid; gap: 1rem; }
+    .skin-test__question {
+      padding: 1.15rem 1.25rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm);
+      transition: border-color var(--t), box-shadow var(--t);
+    }
+    .skin-test__question.is-answered {
+      border-color: var(--accent-light);
+      box-shadow: var(--shadow-sm), 0 0 14px rgba(60, 224, 122, .25);
+    }
+    .skin-test__question-title {
+      font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700;
+      color: var(--accent-text); margin: 0 0 .85rem;
+      display: flex; align-items: center; gap: .55rem;
+    }
+    .skin-test__question-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.6rem; height: 1.6rem; border-radius: 50%;
+      background: var(--grad-primary); color: #fff;
+      font-family: system-ui, sans-serif; font-size: .78rem; font-weight: 700;
+      flex-shrink: 0; box-shadow: 0 2px 8px rgba(31, 191, 92, .45);
+    }
+    .skin-test__options { display: grid; gap: .5rem; }
+    .skin-test__option {
+      display: flex; align-items: flex-start; gap: .7rem;
+      padding: .75rem 1rem;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-family: inherit; font-size: .92rem; font-weight: 500;
+      color: var(--text); text-align: left; width: 100%;
+      transition: all var(--t); position: relative; overflow: hidden;
+    }
+    .skin-test__option:hover {
+      border-color: var(--accent-light); background: var(--surface);
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px rgba(31, 191, 92, .18);
+    }
+    .skin-test__option.is-selected {
+      background: linear-gradient(135deg, #C8F5D6 0%, #A8EDC0 100%);
+      border-color: var(--accent-bright); color: var(--accent-text);
+      font-weight: 700; transform: translateX(3px);
+      box-shadow: 0 4px 14px rgba(31, 191, 92, .35), 0 0 14px rgba(60, 224, 122, .45);
+    }
+    [data-theme="dark"] .skin-test__option.is-selected {
+      background: linear-gradient(135deg, #1A4528 0%, #1F5632 100%);
+    }
+    .skin-test__option-radio {
+      flex-shrink: 0; width: 1.15rem; height: 1.15rem;
+      border-radius: 50%; border: 2px solid var(--accent-light);
+      margin-top: .12rem; display: grid; place-items: center;
+      transition: all var(--t);
+    }
+    .skin-test__option.is-selected .skin-test__option-radio {
+      border-color: var(--accent); background: var(--accent);
+      transform: scale(1.1); box-shadow: 0 0 10px rgba(60, 224, 122, .55);
+    }
+    .skin-test__option.is-selected .skin-test__option-radio::after {
+      content: ""; width: .35rem; height: .35rem;
+      border-radius: 50%; background: #fff;
+    }
+    .skin-test__result {
+      padding: 1.75rem 1.5rem; background: var(--surface);
+      border: 2px solid var(--accent-light); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      text-align: center; position: relative; overflow: hidden;
+      animation: resultIn .6s var(--ease-out) both;
+    }
+    @keyframes resultIn {
+      0% { opacity: 0; transform: scale(.85) translateY(20px); }
+      60% { opacity: 1; transform: scale(1.03) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .skin-test__result::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(31, 191, 92, .08) 0%, transparent 50%, rgba(255, 184, 48, .08) 100%);
+      pointer-events: none;
+    }
+    .skin-test__result > * { position: relative; z-index: 1; }
+    .skin-test__result-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .45rem 1.05rem; border-radius: 999px;
+      background: var(--grad-primary); color: #fff;
+      font-size: .78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em;
+      box-shadow: var(--shadow-accent); margin-bottom: 1rem;
+      animation: badgeBreath 2.4s ease-in-out infinite;
+    }
+    .skin-test__result-title {
+      font-family: Georgia, serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700;
+      background: var(--grad-title); background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      margin: 0 0 .75rem;
+      animation: titleShimmer 6s ease-in-out infinite;
+    }
+    .skin-test__result-desc {
+      font-size: 1rem; color: var(--muted);
+      max-width: 56ch; margin: 0 auto 1.25rem; line-height: 1.6;
+    }
+    .skin-test__result-tips {
+      list-style: none; margin: 0 auto 1.5rem; padding: 0;
+      max-width: 56ch; display: grid; gap: .5rem; text-align: left;
+    }
+    .skin-test__result-tips li {
+      display: flex; align-items: flex-start; gap: .6rem;
+      padding: .65rem .9rem; background: var(--bg);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      font-size: .9rem; color: var(--text);
+    }
+    .skin-test__result-tips li::before {
+      content: "🌿"; flex-shrink: 0; font-size: 1rem; line-height: 1.4;
+    }
+    .skin-test__result-secondary {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .4rem .9rem; background: var(--surface-alt);
+      border: 1px dashed var(--accent-light); border-radius: 999px;
+      font-size: .82rem; color: var(--muted); margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .skin-test__result-actions {
+      display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center;
+    }
+
+    @media (max-width: 767px) {
+      .skin-test__result { padding: 1.25rem 1rem; }
+      .skin-test__result-actions { flex-direction: column; }
+      .skin-test__result-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+    <div class="bg-orb bg-orb--4"></div>
+  </div>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#hero" aria-label="PhytoLab — в начало страницы">
+        <svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20 Q4 8 20 4 Q16 20 4 20 Z" fill="#1FBF5C"/>
+          <path d="M4 20 Q10 14 18 6" stroke="#FAF8F3" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__name">PhytoLab</span>
+      </a>
+
+      <div class="header__right">
+        <nav class="nav" id="main-nav" aria-label="Основная навигация">
+          <a class="nav__link" href="#ingredients">Ингредиенты</a>
+          <a class="nav__link" href="#skin-test">Тест кожи</a>
+          <a class="nav__link" href="#match">Подбор по типу кожи</a>
+          <a class="nav__link" href="#checklist">Чек-лист безопасности</a>
+          <a class="nav__link nav__link--fav" href="#favorites" aria-label="Избранное">
+            Избранное
+            <span class="badge" id="fav-badge" aria-hidden="true">0</span>
+          </a>
+        </nav>
+
+        <div class="header__controls">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Тема">
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor"/>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="4"/>
+                <line x1="12" y1="20" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="4" y2="12"/>
+                <line x1="20" y1="12" x2="22" y2="12"/>
+                <line x1="4.9" y1="4.9" x2="6.3" y2="6.3"/>
+                <line x1="17.7" y1="17.7" x2="19.1" y2="19.1"/>
+                <line x1="4.9" y1="19.1" x2="6.3" y2="17.7"/>
+                <line x1="17.7" y1="6.3" x2="19.1" y2="4.9"/>
+              </g>
+            </svg>
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <button class="nav-toggle" id="nav-toggle" type="button"
+                  aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="hero">
+      <div class="hero-leaves" aria-hidden="true">
+        <div class="hero-leaf" data-depth="0.8" style="--x: 80%; --y: 10%; --size: 64px; --color: #1FBF5C; --opacity: .35; --dur: 9s;">
+          <div class="hero-leaf__inner">
+            <svg viewBox="0 0 24 24"><path d="M12 2 Q20 8 18 16 Q16 22 12 22 Q8 22 6 16 Q4 8 12 2 Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="hero-leaf" data-depth="1.2" style="--x: 92%; --y: 40%; --size: 46px; --color: #FFB830; --opacity: .50; --dur: 11s; --delay: -2s;">
+          <div class="hero-leaf__inner">
+            <svg viewBox="0 0 24 24"><path d="M12 3 Q18 7 17 14 Q16 20 12 21 Q8 20 7 14 Q6 7 12 3 Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="hero-leaf" data-depth="0.6" style="--x: 68%; --y: 68%; --size: 52px; --color: #5CE28E; --opacity: .45; --dur: 10s; --delay: -4s;">
+          <div class="hero-leaf__inner">
+            <svg viewBox="0 0 24 24"><path d="M12 4 Q22 8 20 16 Q16 22 12 20 Q8 22 4 16 Q2 8 12 4 Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="hero-leaf" data-depth="1.5" style="--x: 4%; --y: 60%; --size: 38px; --color: #1FBF5C; --opacity: .35; --dur: 13s; --delay: -6s;">
+          <div class="hero-leaf__inner">
+            <svg viewBox="0 0 24 24"><path d="M12 2 Q20 8 18 16 Q16 22 12 22 Q8 22 6 16 Q4 8 12 2 Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="hero-leaf" data-depth="1.0" style="--x: 55%; --y: 8%; --size: 42px; --color: #E85DC4; --opacity: .35; --dur: 12s; --delay: -8s;">
+          <div class="hero-leaf__inner">
+            <svg viewBox="0 0 24 24"><path d="M12 3 Q18 7 17 14 Q16 20 12 21 Q8 20 7 14 Q6 7 12 3 Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <div class="hero-leaf" data-depth="0.7" style="--x: 40%; --y: 75%; --size: 40px; --color: #52FF92; --opacity: .40; --dur: 14s; --delay: -3s;">
+          <div class="hero-leaf__inner">
+            <svg viewBox="0 0 24 24"><path d="M12 2 Q20 8 18 16 Q16 22 12 22 Q8 22 6 16 Q4 8 12 2 Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-sparkles" aria-hidden="true">
+        <div class="sparkle" style="--x: 70%; --y: 20%; --size: 8px; --color: #FFB830; --dur: 2.8s;"></div>
+        <div class="sparkle" style="--x: 85%; --y: 55%; --size: 6px; --color: #52FF92; --dur: 3.5s; --delay: -1s;"></div>
+        <div class="sparkle" style="--x: 60%; --y: 75%; --size: 10px; --color: #E85DC4; --dur: 4s; --delay: -2s;"></div>
+        <div class="sparkle" style="--x: 92%; --y: 25%; --size: 7px; --color: #FFB830; --dur: 3.2s; --delay: -0.5s;"></div>
+        <div class="sparkle" style="--x: 50%; --y: 15%; --size: 5px; --color: #52FF92; --dur: 3.8s; --delay: -1.5s;"></div>
+        <div class="sparkle" style="--x: 78%; --y: 85%; --size: 9px; --color: #1FBF5C; --dur: 3.4s; --delay: -2.5s;"></div>
+        <div class="sparkle" style="--x: 32%; --y: 30%; --size: 6px; --color: #FFB830; --dur: 4.2s; --delay: -3s;"></div>
+        <div class="sparkle" style="--x: 15%; --y: 80%; --size: 8px; --color: #E85DC4; --dur: 3.6s; --delay: -1.2s;"></div>
+        <div class="sparkle" style="--x: 25%; --y: 55%; --size: 5px; --color: #52FF92; --dur: 3s; --delay: -0.8s;"></div>
+        <div class="sparkle" style="--x: 88%; --y: 70%; --size: 7px; --color: #1FBF5C; --dur: 4.5s; --delay: -2.2s;"></div>
+        <div class="sparkle" style="--x: 46%; --y: 50%; --size: 4px; --color: #FFB830; --dur: 3.3s; --delay: -1.8s;"></div>
+        <div class="sparkle" style="--x: 10%; --y: 40%; --size: 6px; --color: #E85DC4; --dur: 4.1s; --delay: -0.3s;"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero-brand" role="group" aria-label="PhytoLab — растительная лаборатория">
+          <span class="hero-brand__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <defs>
+                <linearGradient id="brand-leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#52FF92"/>
+                  <stop offset="45%" stop-color="#1FBF5C"/>
+                  <stop offset="100%" stop-color="#FFB830"/>
+                </linearGradient>
+              </defs>
+              <path d="M4 20 Q4 8 20 4 Q16 20 4 20 Z" fill="url(#brand-leaf-grad)"/>
+              <path d="M4 20 Q10 14 18 6" stroke="#FAF8F3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="hero-brand__name" aria-label="PhytoLab">
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 0ms">P</span>
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 55ms">h</span>
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 110ms">y</span>
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 165ms">t</span>
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 220ms">o</span>
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 275ms">L</span>
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 330ms">a</span>
+            <span class="hero-brand__char" aria-hidden="true" style="--cd: 385ms">b</span>
+          </span>
+        </div>
+        <p class="hero-brand__tag" aria-hidden="true">растительная лаборатория</p>
+
+        <p class="hero__eyebrow">Натуральная косметика · растения · наука</p>
+        <h1 class="hero__title" id="hero-title">Растительное сырьё для натуральной косметики</h1>
+        <p class="hero__lead">
+          Масла, экстракты и гидролаты работают мягче синтетических аналогов: в них есть витамины,
+          жирные кислоты и антиоксиданты, которые поддерживают барьер кожи и реже вызывают раздражение.
+          Выберите тип кожи и нужное действие — мы подберём подходящие растения и поможем проверить
+          состав по чек-листу безопасности.
+        </p>
+        <button class="btn btn--primary" type="button" data-scroll-to="#match">Подобрать ингредиенты</button>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="skin-test">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <h2 class="section__title">Тест: какой у вас тип кожи?</h2>
+          <p class="section__subtitle">
+            Ответьте на 5 коротких вопросов — мы определим ваш тип кожи и сразу подберём подходящие ингредиенты.
+          </p>
+        </header>
+
+        <div class="skin-test" id="skin-test-container">
+          <div class="skin-test__progress">
+            <span class="skin-test__progress-text" id="skin-test-progress-text">0 из 5</span>
+            <div class="skin-test__progress-bar">
+              <div class="skin-test__progress-fill" id="skin-test-progress-fill"></div>
+            </div>
+          </div>
+          <div class="skin-test__questions" id="skin-test-questions"></div>
+          <div class="skin-test__result" id="skin-test-result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ingredients">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <h2 class="section__title">Каталог растительных ингредиентов</h2>
+          <p class="section__subtitle">
+            15 растений, которые чаще всего используют в домашней и промышленной натуральной косметике.
+            Отфильтруйте их по типу кожи и по действию, которое вам нужно.
+          </p>
+        </header>
+
+        <div class="filters" id="match" data-reveal>
+          <div class="filters__group">
+            <h3 class="filters__legend" id="skin-legend">Тип кожи</h3>
+            <div class="chips" role="group" aria-labelledby="skin-legend" id="skin-filters">
+              <button class="chip is-active" type="button" data-skin="all" aria-pressed="true">Все</button>
+              <button class="chip" type="button" data-skin="dry" aria-pressed="false">Сухая</button>
+              <button class="chip" type="button" data-skin="oily" aria-pressed="false">Жирная</button>
+              <button class="chip" type="button" data-skin="combination" aria-pressed="false">Комбинированная</button>
+              <button class="chip" type="button" data-skin="sensitive" aria-pressed="false">Чувствительная</button>
+              <button class="chip" type="button" data-skin="normal" aria-pressed="false">Нормальная</button>
+            </div>
+          </div>
+          <div class="filters__group">
+            <h3 class="filters__legend" id="effects-legend">Действие</h3>
+            <div class="checks" role="group" aria-labelledby="effects-legend" id="effect-filters">
+              <label class="check"><input type="checkbox" name="effect" value="Увлажнение"><span>Увлажнение</span></label>
+              <label class="check"><input type="checkbox" name="effect" value="Питание"><span>Питание</span></label>
+              <label class="check"><input type="checkbox" name="effect" value="Успокоение"><span>Успокоение</span></label>
+              <label class="check"><input type="checkbox" name="effect" value="Антиоксидант"><span>Антиоксидант</span></label>
+              <label class="check"><input type="checkbox" name="effect" value="Очищение"><span>Очищение</span></label>
+              <label class="check"><input type="checkbox" name="effect" value="Регенерация"><span>Регенерация</span></label>
+            </div>
+          </div>
+        </div>
+
+        <p class="results-info" id="results-info" aria-live="polite">Найдено: <strong>15</strong> ингредиентов</p>
+
+        <div class="grid" id="ingredients-grid"></div>
+
+        <div class="empty" id="empty-state" hidden>
+          <svg class="empty__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 56 Q8 20 56 8 Q48 52 8 56 Z" fill="#5CE28E"/>
+            <path d="M8 56 Q28 42 52 12" stroke="#FAF8F3" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <p class="empty__title">По этим фильтрам ничего не нашлось</p>
+          <p class="empty__text">Попробуйте выбрать другой тип кожи или снять часть действий — например, оставить только «Увлажнение».</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="checklist">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <h2 class="section__title">Чек-лист безопасности</h2>
+          <p class="section__subtitle">
+            Прежде чем смешивать ингредиенты, пройдитесь по этим пунктам. Отмечайте только то,
+            в чём вы уверены: непроверенные пункты — это потенциальные риски.
+          </p>
+        </header>
+        <div class="checklist">
+          <ul class="checklist__list" id="checklist-list"></ul>
+          <div class="checklist__panel" data-reveal>
+            <div class="progress" role="progressbar" aria-label="Пройдено пунктов чек-листа"
+                 aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="checklist-progress">
+              <div class="progress__bar" id="checklist-bar"></div>
+            </div>
+            <p class="progress__text" id="checklist-count" aria-live="polite">Пройдено 0 из 9 пунктов</p>
+            <p class="checklist__status is-danger" id="checklist-status">Есть риски</p>
+            <button class="btn btn--ghost" type="button" id="checklist-reset">Сбросить чек-лист</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="favorites">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <h2 class="section__title">Избранное</h2>
+          <p class="section__subtitle">Сохранённые ингредиенты остаются в вашем браузере даже после перезагрузки страницы.</p>
+        </header>
+        <ul class="fav-list" id="favorites-list"></ul>
+        <div class="empty" id="favorites-empty">
+          <svg class="empty__icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 56l-3-2.7C12 39 6 31.5 6 22c0-7 5.5-12 12-12 4.5 0 9 2.5 14 7 5-4.5 9.5-7 14-7 6.5 0 12 5 12 12 0 9.5-6 17-23 31.3L32 56z"
+                  fill="none" stroke="#5CE28E" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <p class="empty__title">Пока ничего не сохранено</p>
+          <p class="empty__text">Нажмите «В избранное» на любой карточке в каталоге — ингредиент появится здесь.</p>
+        </div>
+        <button class="btn btn--ghost" type="button" id="favorites-clear" disabled>Очистить избранное</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__about">
+        PhytoLab — учебный справочник по растительному сырью для натуральной косметики:
+        каталог растений, подбор по типу кожи и чек-лист безопасности перед составлением рецептуры.
+      </p>
+      <p class="footer__disclaimer">
+        Материалы сайта носят информационный характер и не являются медицинской рекомендацией.
+        Перед применением новых компонентов проведите тест на индивидуальную переносимость
+        и при необходимости проконсультируйтесь с врачом-дерматологом.
+        Фотографии растений загружаются из Wikimedia Commons (свободные лицензии).
+      </p>
+      <p class="footer__copy">© <span id="year">2025</span> PhytoLab. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    'use strict';
+
+    const SKIN_LABELS = {
+      dry: 'Сухая', oily: 'Жирная', combination: 'Комбинированная',
+      sensitive: 'Чувствительная', normal: 'Нормальная'
+    };
+
+    /* === ИНГРЕДИЕНТЫ ===
+       Лаванда (id:9), Кокос (id:13), Солодка (id:15) — реальные фото из Wikimedia Commons.
+       loadPhotos() их пропускает (см. проверку if (item.photoUrl || ...) return false). */
+    const INGREDIENTS = [
+      { id: 1, name: 'Алоэ вера', wikiTitle: 'Aloe vera',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Алоэ вера"><g transform="translate(100 128)"><path d="M0 0 Q-42 -40 -58 -92 Q-32 -58 0 -22 Z" fill="#1FBF5C"/><path d="M0 0 Q-24 -52 -32 -104 Q-12 -58 0 -22 Z" fill="#3CE07A"/><path d="M0 0 Q-2 -68 4 -116 Q10 -68 0 -22 Z" fill="#5CE28E"/><path d="M0 0 Q24 -52 32 -104 Q12 -58 0 -22 Z" fill="#3CE07A"/><path d="M0 0 Q42 -40 58 -92 Q32 -58 0 -22 Z" fill="#1FBF5C"/></g></svg>`,
+        description: 'Гель из листьев алоэ почти полностью состоит из воды и полисахаридов — мгновенно увлажняет и успокаивает раздражённую кожу.',
+        skinTypes: ['dry', 'sensitive', 'normal'], effects: ['Увлажнение', 'Успокоение', 'Регенерация'] },
+      { id: 2, name: 'Масло ши', wikiTitle: 'Vitellaria paradoxa',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Масло ши"><ellipse cx="100" cy="126" rx="62" ry="8" fill="#B89C70" opacity=".35"/><path d="M42 82 Q100 70 158 82 L152 108 Q100 118 48 108 Z" fill="#E4D2AE"/><path d="M50 84 Q100 74 150 84 Q100 92 50 84 Z" fill="#FBF1D9"/><ellipse cx="78" cy="82" rx="16" ry="9" fill="#FFF9E8"/><ellipse cx="106" cy="80" rx="18" ry="10" fill="#FFF9E8"/><ellipse cx="52" cy="52" rx="12" ry="14" fill="#6B4A2B"/><ellipse cx="86" cy="40" rx="11" ry="13" fill="#7A5632"/><ellipse cx="122" cy="48" rx="10" ry="12" fill="#6B4A2B"/></svg>`,
+        description: 'Плотное масло из орехов ши богато жирными кислотами и витамином E. Восстанавливает липидный барьер и защищает от шелушения.',
+        skinTypes: ['dry', 'sensitive', 'normal'], effects: ['Питание', 'Регенерация'] },
+      { id: 3, name: 'Календула', wikiTitle: 'Calendula officinalis',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Календула"><path d="M100 132 Q96 100 100 72" stroke="#1FBF5C" stroke-width="4" fill="none"/><g transform="translate(100 62)"><g fill="#FFB830"><ellipse cx="0" cy="-24" rx="7" ry="14"/><ellipse cx="0" cy="-24" rx="7" ry="14" transform="rotate(45)"/><ellipse cx="0" cy="-24" rx="7" ry="14" transform="rotate(90)"/><ellipse cx="0" cy="-24" rx="7" ry="14" transform="rotate(135)"/><ellipse cx="0" cy="-24" rx="7" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-24" rx="7" ry="14" transform="rotate(225)"/><ellipse cx="0" cy="-24" rx="7" ry="14" transform="rotate(270)"/><ellipse cx="0" cy="-24" rx="7" ry="14" transform="rotate(315)"/></g><circle r="9" fill="#E8522C"/></g></svg>`,
+        description: 'Настой и масляный экстракт календулы снимают воспаление, подсушивают прыщики и ускоряют заживление мелких повреждений.',
+        skinTypes: ['oily', 'combination', 'sensitive'], effects: ['Успокоение', 'Регенерация', 'Очищение'] },
+      { id: 4, name: 'Зелёный чай', wikiTitle: 'Camellia sinensis',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Зелёный чай"><g transform="translate(100 120)"><path d="M0 0 Q-60 -30 -80 -78 Q-50 -55 0 -18 Z" fill="#1FBF5C"/><path d="M0 0 Q60 -30 80 -78 Q50 -55 0 -18 Z" fill="#1FBF5C"/><path d="M0 0 Q-8 -55 4 -108 Q18 -55 0 -18 Z" fill="#5CE28E"/></g></svg>`,
+        description: 'Экстракт зелёного чая содержит катехины — сильные антиоксиданты, которые снижают жирность и успокаивают покраснения.',
+        skinTypes: ['oily', 'combination', 'normal', 'sensitive'], effects: ['Антиоксидант', 'Успокоение', 'Очищение'] },
+      { id: 5, name: 'Ромашка', wikiTitle: 'Matricaria chamomilla',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Ромашка"><path d="M100 132 Q97 104 100 76" stroke="#1FBF5C" stroke-width="4" fill="none"/><g transform="translate(100 62)"><g fill="#FFFFFF" stroke="#E0DCC8" stroke-width="1.2"><ellipse cx="0" cy="-24" rx="8" ry="16"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(36)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(72)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(108)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(144)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(180)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(216)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(252)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(288)"/><ellipse cx="0" cy="-24" rx="8" ry="16" transform="rotate(324)"/></g><circle r="12" fill="#FFB830"/></g></svg>`,
+        description: 'Ромашковый гидролат и экстракт уменьшают покраснения и зуд, поэтому подходят даже самой реактивной коже.',
+        skinTypes: ['sensitive', 'dry', 'normal'], effects: ['Успокоение', 'Регенерация'] },
+      { id: 6, name: 'Жожоба', wikiTitle: 'Simmondsia chinensis',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Жожоба"><path d="M100 30 Q120 70 118 92 Q116 112 100 112 Q84 112 82 92 Q80 70 100 30 Z" fill="#FFB830"/><path d="M55 60 Q66 78 65 90 Q64 100 55 100 Q46 100 45 90 Q44 78 55 60 Z" fill="#FFD06B"/><path d="M145 70 Q156 88 155 100 Q154 110 145 110 Q136 110 135 100 Q134 88 145 70 Z" fill="#FFD06B"/></svg>`,
+        description: 'Жидкий воск жожоба по составу близок к себуму кожи, поэтому легко впитывается и помогает регулировать выработку жира.',
+        skinTypes: ['dry', 'oily', 'combination', 'sensitive', 'normal'], effects: ['Питание', 'Увлажнение', 'Регенерация'] },
+      { id: 7, name: 'Аргана', wikiTitle: 'Argania spinosa',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Аргана"><ellipse cx="60" cy="88" rx="22" ry="24" fill="#8A5A2A"/><ellipse cx="100" cy="100" rx="20" ry="22" fill="#A06A32"/><ellipse cx="138" cy="86" rx="18" ry="20" fill="#7A4E24"/><path d="M162 30 Q172 52 171 66 Q170 78 162 78 Q154 78 153 66 Q152 52 162 30 Z" fill="#FFB830"/></svg>`,
+        description: 'Масло арганы богато витамином E и ненасыщенными кислотами: смягчает кожу и замедляет окислительный стресс.',
+        skinTypes: ['dry', 'normal', 'combination'], effects: ['Питание', 'Антиоксидант', 'Регенерация'] },
+      { id: 8, name: 'Розмарин', wikiTitle: 'Salvia rosmarinus',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Розмарин"><path d="M100 132 Q100 90 100 30" stroke="#1FBF5C" stroke-width="3" fill="none"/><g fill="#1FBF5C"><path d="M100 122 L80 112 L100 118 Z"/><path d="M100 110 L80 100 L100 106 Z"/><path d="M100 98 L80 88 L100 94 Z"/><path d="M100 86 L80 76 L100 82 Z"/><path d="M100 74 L80 64 L100 70 Z"/><path d="M100 62 L80 52 L100 58 Z"/><path d="M100 50 L82 40 L100 46 Z"/><path d="M100 122 L120 112 L100 118 Z"/><path d="M100 110 L120 100 L100 106 Z"/><path d="M100 98 L120 88 L100 94 Z"/><path d="M100 86 L120 76 L100 82 Z"/><path d="M100 74 L120 64 L100 70 Z"/><path d="M100 62 L120 52 L100 58 Z"/><path d="M100 50 L118 40 L100 46 Z"/><path d="M100 38 L88 20 L100 32 Z"/><path d="M100 38 L112 20 L100 32 Z"/></g></svg>`,
+        description: 'Экстракт розмарина — природный антиоксидант: продлевает срок хранения масел и помогает очищать поры.',
+        skinTypes: ['oily', 'combination'], effects: ['Антиоксидант', 'Очищение'] },
+      /* === ЛАВАНДА: реальное фото === */
+      { id: 9, name: 'Лаванда', wikiTitle: 'Lavandula angustifolia',
+        photoUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Single_lavender_flower02.jpg?width=800',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Лаванда"><g stroke="#1FBF5C" stroke-width="2.5" fill="none"><path d="M70 130 Q72 90 70 50"/><path d="M100 130 Q102 85 100 40"/><path d="M130 130 Q128 90 130 55"/></g><g fill="#B88BE8"><ellipse cx="70" cy="48" rx="6" ry="8"/><ellipse cx="64" cy="58" rx="5" ry="7"/><ellipse cx="76" cy="58" rx="5" ry="7"/><ellipse cx="60" cy="70" rx="5" ry="7"/><ellipse cx="80" cy="70" rx="5" ry="7"/><ellipse cx="100" cy="38" rx="6" ry="8"/><ellipse cx="94" cy="48" rx="5" ry="7"/><ellipse cx="106" cy="48" rx="5" ry="7"/><ellipse cx="90" cy="60" rx="5" ry="7"/><ellipse cx="110" cy="60" rx="5" ry="7"/><ellipse cx="130" cy="52" rx="6" ry="8"/><ellipse cx="124" cy="62" rx="5" ry="7"/><ellipse cx="136" cy="62" rx="5" ry="7"/></g></svg>`,
+        description: 'Эфирное масло лаванды успокаивает кожу и нервную систему, а также помогает выравнивать тон лица.',
+        skinTypes: ['sensitive', 'normal', 'oily'], effects: ['Успокоение', 'Регенерация'] },
+      { id: 10, name: 'Облепиха', wikiTitle: 'Hippophae rhamnoides',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Облепиха"><path d="M50 130 Q80 90 100 60 Q120 30 150 20" stroke="#8A6B45" stroke-width="4" fill="none"/><circle cx="88" cy="74" r="10" fill="#FFA82A"/><circle cx="118" cy="74" r="10" fill="#F59516"/><circle cx="56" cy="102" r="9" fill="#FFB84A"/><circle cx="86" cy="102" r="10" fill="#F59516"/><circle cx="104" cy="88" r="10" fill="#FFB84A"/><path d="M145 22 Q160 14 172 18 Q160 28 145 26 Z" fill="#5CE28E"/></svg>`,
+        description: 'Масло облепихи насыщено каротиноидами: восстанавливает сухую и зрелую кожу, придаёт ей сияние.',
+        skinTypes: ['dry', 'normal'], effects: ['Питание', 'Антиоксидант', 'Регенерация'] },
+      { id: 11, name: 'Гинкго билоба', wikiTitle: 'Ginkgo biloba',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Гинкго билоба"><path d="M100 132 Q98 100 100 84" stroke="#8A7B4B" stroke-width="4" fill="none"/><path d="M100 84 Q60 60 40 30 Q70 20 100 30 Q130 20 160 30 Q140 60 100 84 Z" fill="#FFB830"/><path d="M100 84 Q100 60 100 30" stroke="#FAF8F3" stroke-width="3" fill="none"/></svg>`,
+        description: 'Экстракт гинкго улучшает микроциркуляцию и защищает клетки кожи от свободных радикалов.',
+        skinTypes: ['normal', 'combination', 'sensitive'], effects: ['Антиоксидант', 'Регенерация'] },
+      { id: 12, name: 'Центелла азиатская', wikiTitle: 'Centella asiatica',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Центелла азиатская"><path d="M100 132 Q98 110 100 92" stroke="#1FBF5C" stroke-width="4" fill="none"/><g fill="#3CE07A"><path d="M100 92 Q74 78 66 52 Q86 60 100 78 Z"/><path d="M100 92 Q126 78 134 52 Q114 60 100 78 Z"/><path d="M100 92 Q92 60 100 34 Q108 60 100 92 Z"/></g></svg>`,
+        description: 'Центелла, или тигровая трава, стимулирует синтез коллагена и успокаивает кожу после воспалений.',
+        skinTypes: ['sensitive', 'oily', 'combination'], effects: ['Успокоение', 'Регенерация', 'Увлажнение'] },
+      /* === КОКОС: реальное фото (половинки кокоса) === */
+      { id: 13, name: 'Кокос', wikiTitle: 'Cocos nucifera',
+        photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/b/ba/Kokosnuss-Coconut.jpg',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Кокос"><ellipse cx="100" cy="100" rx="72" ry="28" fill="#8B5A2B"/><ellipse cx="100" cy="96" rx="72" ry="26" fill="#D9995A"/><ellipse cx="100" cy="96" rx="60" ry="20" fill="#FFF8E5"/><ellipse cx="100" cy="96" rx="50" ry="14" fill="#FFFFFF"/></svg>`,
+        description: 'Кокосовое масло образует защитную плёнку, глубоко питает и часто используется в очищающих бальзамах.',
+        skinTypes: ['dry', 'normal'], effects: ['Питание', 'Увлажнение', 'Очищение'] },
+      { id: 14, name: 'Овёс', wikiTitle: 'Avena sativa',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Овёс"><g stroke="#8A7B4B" stroke-width="2.5" fill="none"><path d="M70 130 Q70 90 66 40"/><path d="M100 130 Q100 88 100 30"/><path d="M130 130 Q130 90 134 40"/></g><g fill="#FFC94D"><ellipse cx="63" cy="42" rx="6" ry="10"/><ellipse cx="63" cy="58" rx="6" ry="10"/><ellipse cx="63" cy="74" rx="6" ry="10"/><ellipse cx="97" cy="34" rx="6" ry="10"/><ellipse cx="97" cy="50" rx="6" ry="10"/><ellipse cx="97" cy="66" rx="6" ry="10"/><ellipse cx="137" cy="42" rx="6" ry="10"/><ellipse cx="137" cy="58" rx="6" ry="10"/><ellipse cx="137" cy="74" rx="6" ry="10"/></g></svg>`,
+        description: 'Овсяная мука и экстракт содержат бета-глюканы: мягко очищают, успокаивают и восстанавливают барьер кожи.',
+        skinTypes: ['dry', 'sensitive', 'normal'], effects: ['Успокоение', 'Питание', 'Очищение'] },
+      /* === СОЛОДКА: реальное фото (корень солодки) === */
+      { id: 15, name: 'Солодка', wikiTitle: 'Glycyrrhiza glabra',
+        photoUrl: 'https://upload.wikimedia.org/wikipedia/commons/6/66/R%C3%A9glisse%28racine%29.JPG',
+        svg: `<svg viewBox="0 0 200 140" role="img" aria-label="Солодка"><g stroke="#C8934A" stroke-width="6" fill="none" stroke-linecap="round"><path d="M100 100 Q100 80 100 60"/><path d="M100 100 Q80 90 70 70"/><path d="M100 100 Q120 90 130 70"/></g><g fill="#3CE07A"><path d="M100 100 Q60 90 30 70 Q70 70 100 92 Z"/><path d="M100 100 Q140 90 170 70 Q130 70 100 92 Z"/><path d="M100 96 Q80 70 60 40 Q82 56 100 86 Z"/><path d="M100 96 Q120 70 140 40 Q118 56 100 86 Z"/></g></svg>`,
+        description: 'Экстракт корня солодки (глабридин) осветляет пигментацию и снимает воспаление, не раздражая кожу.',
+        skinTypes: ['sensitive', 'combination', 'oily'], effects: ['Успокоение', 'Антиоксидант', 'Очищение'] }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      'Проведён тест на индивидуальную непереносимость (на сгибе локтя, 24–48 часов)',
+      'Отсутствуют фототоксичные компоненты (бергамот, цитрусовые эфирные масла)',
+      'Соблюдена концентрация эфирных масел — не более 1–2 % в готовом средстве',
+      'Сырьё проверено на тяжёлые металлы и пестициды (есть сертификат)',
+      'Учтены срок годности и условия хранения сырья',
+      'Нет компонентов, запрещённых регламентом ЕС и ТР ТС 009/2011',
+      'Проверена совместимость ингредиентов между собой',
+      'Упаковка защищает состав от света и окисления',
+      'Итоговый pH и система консервантов соответствуют типу средства'
+    ];
+
+    const STORAGE_KEY = 'phytoFavorites';
+    const THEME_KEY = 'phytoTheme';
+
+    const els = {
+      grid: document.getElementById('ingredients-grid'),
+      emptyState: document.getElementById('empty-state'),
+      resultsInfo: document.getElementById('results-info'),
+      skinFilters: document.getElementById('skin-filters'),
+      effectFilters: document.getElementById('effect-filters'),
+      checklistList: document.getElementById('checklist-list'),
+      checklistBar: document.getElementById('checklist-bar'),
+      checklistCount: document.getElementById('checklist-count'),
+      checklistStatus: document.getElementById('checklist-status'),
+      checklistProgress: document.getElementById('checklist-progress'),
+      checklistReset: document.getElementById('checklist-reset'),
+      favList: document.getElementById('favorites-list'),
+      favEmpty: document.getElementById('favorites-empty'),
+      favClear: document.getElementById('favorites-clear'),
+      favBadge: document.getElementById('fav-badge'),
+      toasts: document.getElementById('toasts'),
+      year: document.getElementById('year'),
+      themeToggle: document.getElementById('theme-toggle'),
+      navToggle: document.getElementById('nav-toggle'),
+      mainNav: document.getElementById('main-nav'),
+      logoMark: document.querySelector('.logo__mark'),
+      heroTitle: document.getElementById('hero-title')
+    };
+
+    const state = {
+      skinType: 'all',
+      effects: new Set(),
+      favorites: new Set(loadFavorites()),
+      lastResultsCount: -1
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasHover = window.matchMedia('(hover: hover)').matches;
+
+    function plural(n, one, few, many) {
+      const n10 = n % 10, n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return one;
+      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+      return many;
+    }
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        const validIds = INGREDIENTS.map((item) => item.id);
+        return parsed.filter((id) => validIds.includes(id));
+      } catch (error) { return []; }
+    }
+
+    function saveFavorites() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.favorites])); } catch (error) {}
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      while (els.toasts.children.length >= 3) els.toasts.firstElementChild.remove();
+      els.toasts.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('is-hiding');
+        setTimeout(() => toast.remove(), 260);
+      }, 2200);
+    }
+
+    function pulseButton(button) {
+      if (!button) return;
+      button.classList.remove('is-pulsing');
+      void button.offsetWidth;
+      button.classList.add('is-pulsing');
+      setTimeout(() => button.classList.remove('is-pulsing'), 500);
+    }
+
+    /* === ЗАГРУЗКА ФОТО ===
+       Пропускаем ингредиенты, у которых photoUrl уже задан (лаванда, кокос, солодка).
+       Остальные тянем из Wikipedia REST API. */
+    async function loadPhotos() {
+      const results = await Promise.allSettled(
+        INGREDIENTS.map(async (item) => {
+          if (item.photoUrl || !item.wikiTitle) return false;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          try {
+            const res = await fetch(
+              `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.wikiTitle)}?redirect=true`,
+              { signal: controller.signal }
+            );
+            clearTimeout(timer);
+            if (!res.ok) return false;
+            const data = await res.json();
+            const url = (data.thumbnail && data.thumbnail.source) ||
+                        (data.originalimage && data.originalimage.source);
+            if (url) { item.photoUrl = url; return true; }
+            return false;
+          } catch (err) {
+            clearTimeout(timer);
+            return false;
+          }
+        })
+      );
+
+      const anyLoaded = results.some(r => r.status === 'fulfilled' && r.value === true);
+      if (anyLoaded) {
+        renderIngredients();
+        renderFavorites();
+      } else {
+        console.warn('PhytoLab: не удалось загрузить фото — остались SVG-иллюстрации.');
+      }
+    }
+
+    function filterIngredients() {
+      return INGREDIENTS.filter((item) => {
+        const skinMatches = state.skinType === 'all' || item.skinTypes.includes(state.skinType);
+        const effectsMatch = [...state.effects].every((e) => item.effects.includes(e));
+        return skinMatches && effectsMatch;
+      });
+    }
+
+    function mediaMarkup(item) {
+      const photo = item.photoUrl
+        ? `<img src="${item.photoUrl}" alt="Фото: ${item.name}" loading="lazy"
+                onerror="this.style.display='none'"
+                onload="this.classList.add('is-loaded')">`
+        : '';
+      return `<div class="card__media-fallback">${item.svg}</div>${photo}`;
+    }
+
+    const HEART_SVG = `<svg class="card__fav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+    function createCard(item, index) {
+      const isFav = state.favorites.has(item.id);
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.id = String(item.id);
+      card.dataset.reveal = '';
+      card.style.setProperty('--delay', Math.min(index * 40, 400) + 'ms');
+
+      card.innerHTML = `
+        <div class="card__media">${mediaMarkup(item)}</div>
+        <div class="card__body">
+          <h3 class="card__title">${item.name}</h3>
+          <p class="card__desc">${item.description}</p>
+          <ul class="card__tags" aria-label="Характеристики ингредиента">
+            ${item.skinTypes.map((t) => `<li class="tag tag--skin">${SKIN_LABELS[t]}</li>`).join('')}
+            ${item.effects.map((e) => `<li class="tag tag--effect">${e}</li>`).join('')}
+          </ul>
+          <button class="card__fav${isFav ? ' is-active' : ''}" type="button"
+                  data-action="favorite" data-id="${item.id}"
+                  aria-pressed="${isFav}"
+                  aria-label="${isFav ? 'Убрать' : 'Добавить'} «${item.name}» ${isFav ? 'из избранного' : 'в избранное'}">
+            ${HEART_SVG}
+            <span class="card__fav-text">${isFav ? 'В избранном' : 'В избранное'}</span>
+          </button>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderIngredients() {
+      const list = filterIngredients();
+      els.grid.innerHTML = '';
+
+      if (list.length === 0) {
+        els.emptyState.hidden = false;
+        els.resultsInfo.innerHTML = 'Ничего не найдено — попробуйте изменить фильтры.';
+        state.lastResultsCount = 0;
+        return;
+      }
+
+      els.emptyState.hidden = true;
+      const fragment = document.createDocumentFragment();
+      list.forEach((item, index) => fragment.appendChild(createCard(item, index)));
+      els.grid.appendChild(fragment);
+
+      const count = list.length;
+      els.resultsInfo.innerHTML = `Найдено: <strong>0</strong> ${plural(count, 'ингредиент', 'ингредиента', 'ингредиентов')}`;
+      const strongEl = els.resultsInfo.querySelector('strong');
+      if (strongEl) {
+        const from = state.lastResultsCount === -1 ? 0 : state.lastResultsCount;
+        animateNumber(strongEl, from, count);
+      }
+      state.lastResultsCount = count;
+
+      observeNewReveals(els.grid);
+      els.grid.querySelectorAll('.card').forEach(attachTilt);
+    }
+
+    function syncFavoriteButtons() {
+      els.grid.querySelectorAll('[data-action="favorite"]').forEach((button) => {
+        const id = Number(button.dataset.id);
+        const item = INGREDIENTS.find((i) => i.id === id);
+        if (!item) return;
+        const isFav = state.favorites.has(id);
+        button.classList.toggle('is-active', isFav);
+        button.setAttribute('aria-pressed', String(isFav));
+        button.setAttribute('aria-label',
+          `${isFav ? 'Убрать' : 'Добавить'} «${item.name}» ${isFav ? 'из избранного' : 'в избранное'}`);
+        const text = button.querySelector('.card__fav-text');
+        if (text) text.textContent = isFav ? 'В избранном' : 'В избранное';
+      });
+    }
+
+    function toggleFavorite(id, button) {
+      const item = INGREDIENTS.find((i) => i.id === id);
+      if (!item) return;
+      let added;
+      if (state.favorites.has(id)) { state.favorites.delete(id); added = false; }
+      else { state.favorites.add(id); added = true; }
+      saveFavorites();
+      syncFavoriteButtons();
+      renderFavorites();
+      if (added) {
+        pulseButton(button);
+        if (button) {
+          const rect = button.getBoundingClientRect();
+          burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+      }
+      showToast(added ? `«${item.name}» добавлен в избранное` : `«${item.name}» удалён из избранного`);
+    }
+
+    function renderFavorites() {
+      const items = INGREDIENTS.filter((item) => state.favorites.has(item.id));
+      els.favList.innerHTML = '';
+
+      if (items.length === 0) {
+        els.favEmpty.hidden = false;
+        els.favClear.disabled = true;
+      } else {
+        els.favEmpty.hidden = true;
+        els.favClear.disabled = false;
+        const fragment = document.createDocumentFragment();
+        items.forEach((item, index) => {
+          const li = document.createElement('li');
+          li.className = 'fav-item';
+          li.dataset.id = String(item.id);
+          li.dataset.reveal = '';
+          li.style.setProperty('--delay', Math.min(index * 50, 300) + 'ms');
+          li.innerHTML = `
+            <div class="fav-item__thumb">${mediaMarkup(item)}</div>
+            <div class="fav-item__body">
+              <h3 class="fav-item__name">${item.name}</h3>
+              <p class="fav-item__desc">${item.description}</p>
+            </div>
+            <button class="btn--remove" type="button" data-action="remove"
+                    data-id="${item.id}" aria-label="Удалить «${item.name}» из избранного">✕</button>
+          `;
+          fragment.appendChild(li);
+        });
+        els.favList.appendChild(fragment);
+        observeNewReveals(els.favList);
+      }
+      updateFavBadge(items.length);
+    }
+
+    function updateFavBadge(count) {
+      const previous = Number(els.favBadge.textContent) || 0;
+      els.favBadge.textContent = String(count);
+      if (previous !== count) {
+        els.favBadge.classList.remove('is-bump');
+        void els.favBadge.offsetWidth;
+        els.favBadge.classList.add('is-bump');
+      }
+    }
+
+    function renderChecklist() {
+      els.checklistList.innerHTML = CHECKLIST_ITEMS.map((text, index) => `
+        <li class="checklist__item" data-reveal style="--delay: ${Math.min(index * 50, 400)}ms">
+          <label class="checklist__label">
+            <input class="checklist__input" type="checkbox" data-index="${index}">
+            <span class="checklist__box" aria-hidden="true"></span>
+            <span class="checklist__text">${text}</span>
+          </label>
+        </li>
+      `).join('');
+      els.checklistProgress.setAttribute('aria-valuemax', String(CHECKLIST_ITEMS.length));
+      observeNewReveals(els.checklistList);
+    }
+
+    function updateChecklistProgress() {
+      const inputs = els.checklistList.querySelectorAll('input[type="checkbox"]');
+      const total = inputs.length;
+      const done = [...inputs].filter((i) => i.checked).length;
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+      els.checklistBar.style.width = percent + '%';
+      els.checklistProgress.setAttribute('aria-valuenow', String(done));
+      els.checklistCount.textContent = `Пройдено ${done} из ${total} пунктов`;
+      let statusText, statusClass;
+      if (done === total && total > 0) { statusText = 'Безопасно'; statusClass = 'is-safe'; }
+      else if (done >= total * 0.6) { statusText = 'Требует проверки'; statusClass = 'is-warn'; }
+      else { statusText = 'Есть риски'; statusClass = 'is-danger'; }
+      els.checklistStatus.textContent = statusText;
+      els.checklistStatus.className = 'checklist__status ' + statusClass;
+    }
+
+    function resetChecklist() {
+      els.checklistList.querySelectorAll('input[type="checkbox"]').forEach((i) => { i.checked = false; });
+      updateChecklistProgress();
+      showToast('Чек-лист сброшен');
+    }
+
+    function initSmoothScroll() {
+      document.addEventListener('click', (event) => {
+        const anchor = event.target.closest('a[href^="#"]');
+        const scrollButton = event.target.closest('[data-scroll-to]');
+        const selector = anchor ? anchor.getAttribute('href')
+          : scrollButton ? scrollButton.dataset.scrollTo : null;
+        if (!selector || selector === '#') return;
+        const target = document.querySelector(selector);
+        if (!target) return;
+        event.preventDefault();
+        const header = document.querySelector('.header');
+        const headerHeight = header ? header.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
+        window.scrollTo({ top: Math.max(top, 0), behavior: reducedMotion ? 'auto' : 'smooth' });
+      });
+    }
+
+    function applyThemeLabel() {
+      const theme = document.documentElement.getAttribute('data-theme');
+      if (!els.themeToggle) return;
+      els.themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+      els.themeToggle.setAttribute('title', theme === 'dark' ? 'Светлая тема' : 'Тёмная тема');
+    }
+
+    function initTheme() {
+      if (!els.themeToggle) return;
+      applyThemeLabel();
+      els.themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        applyThemeLabel();
+      });
+      try {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        mq.addEventListener('change', (e) => {
+          if (localStorage.getItem(THEME_KEY)) return;
+          const next = e.matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', next);
+          applyThemeLabel();
+        });
+      } catch (e) {}
+    }
+
+    function initMobileNav() {
+      if (!els.navToggle || !els.mainNav) return;
+      function close() {
+        els.mainNav.classList.remove('is-open');
+        els.navToggle.setAttribute('aria-expanded', 'false');
+        els.navToggle.setAttribute('aria-label', 'Открыть меню');
+      }
+      els.navToggle.addEventListener('click', () => {
+        const isOpen = els.mainNav.classList.toggle('is-open');
+        els.navToggle.setAttribute('aria-expanded', String(isOpen));
+        els.navToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      });
+      els.mainNav.addEventListener('click', (event) => {
+        if (event.target.closest('.nav__link')) close();
+      });
+      document.addEventListener('click', (event) => {
+        if (!els.mainNav.classList.contains('is-open')) return;
+        if (event.target.closest('.nav') || event.target.closest('.nav-toggle')) return;
+        close();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && els.mainNav.classList.contains('is-open')) {
+          close();
+          els.navToggle.focus();
+        }
+      });
+    }
+
+    function initSkinFilters() {
+      els.skinFilters.addEventListener('click', (event) => {
+        const chip = event.target.closest('.chip');
+        if (!chip) return;
+        els.skinFilters.querySelectorAll('.chip').forEach((c) => {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('is-active');
+        chip.setAttribute('aria-pressed', 'true');
+        state.skinType = chip.dataset.skin;
+        renderIngredients();
+      });
+    }
+
+    function initEffectFilters() {
+      els.effectFilters.addEventListener('change', (event) => {
+        const input = event.target.closest('input[type="checkbox"]');
+        if (!input) return;
+        const label = input.closest('.check');
+        if (label) label.classList.toggle('is-checked', input.checked);
+        if (input.checked) state.effects.add(input.value);
+        else state.effects.delete(input.value);
+        renderIngredients();
+      });
+    }
+
+    function initGridEvents() {
+      els.grid.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-action="favorite"]');
+        if (!button) return;
+        const id = Number(button.dataset.id);
+        if (Number.isFinite(id)) toggleFavorite(id, button);
+      });
+    }
+
+    function initFavoritesEvents() {
+      els.favList.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-action="remove"]');
+        if (!button) return;
+        const id = Number(button.dataset.id);
+        const item = INGREDIENTS.find((i) => i.id === id);
+        state.favorites.delete(id);
+        saveFavorites();
+        syncFavoriteButtons();
+        renderFavorites();
+        if (item) showToast(`«${item.name}» удалён из избранного`);
+      });
+      els.favClear.addEventListener('click', () => {
+        if (state.favorites.size === 0) return;
+        state.favorites.clear();
+        saveFavorites();
+        syncFavoriteButtons();
+        renderFavorites();
+        showToast('Избранное очищено');
+      });
+    }
+
+    function initChecklistEvents() {
+      els.checklistList.addEventListener('change', (event) => {
+        if (event.target.matches('input[type="checkbox"]')) updateChecklistProgress();
+      });
+      els.checklistReset.addEventListener('click', resetChecklist);
+    }
+
+    let revealObserver = null;
+
+    function initReveal() {
+      if (reducedMotion) {
+        document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      document.documentElement.classList.add('js-reveal');
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+    }
+
+    function observeNewReveals(root) {
+      if (!revealObserver || !root) return;
+      root.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el => revealObserver.observe(el));
+    }
+
+    function attachTilt(card) {
+      if (reducedMotion || !hasHover) return;
+      if (card.dataset.tiltAttached === '1') return;
+      card.dataset.tiltAttached = '1';
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--rx', '0deg');
+      });
+    }
+
+    function initRipple() {
+      if (reducedMotion) return;
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn, .chip, .card__fav, .theme-toggle, .nav-toggle');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        const size = Math.max(rect.width, rect.height) * 2.2;
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 750);
+      });
+    }
+
+    function burstConfetti(x, y) {
+      if (reducedMotion) return;
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+
+      const colors = ['#1FBF5C', '#3CE07A', '#5CE28E', '#52FF92', '#FFB830', '#FFD06B', '#E85DC4', '#FFC94D'];
+      const shapes = ['square', 'circle', 'strip'];
+      const particles = [];
+      for (let i = 0; i < 80; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 5 + Math.random() * 12;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * velocity,
+          vy: Math.sin(angle) * velocity - 5,
+          size: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.55,
+          life: 1,
+          gravity: 0.42 + Math.random() * 0.15
+        });
+      }
+
+      let lastTime = performance.now();
+      function animate(now) {
+        const dt = Math.min((now - lastTime) / 16, 3);
+        lastTime = now;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        let alive = false;
+        particles.forEach(p => {
+          p.vy += p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.99;
+          p.rot += p.vr * dt;
+          p.life -= 0.010 * dt;
+          if (p.life > 0) {
+            alive = true;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.fillStyle = p.color;
+            if (p.shape === 'square') ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            else if (p.shape === 'circle') { ctx.beginPath(); ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2); ctx.fill(); }
+            else ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+            ctx.restore();
+          }
+        });
+
+        if (alive) requestAnimationFrame(animate);
+        else canvas.remove();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function animateNumber(el, from, to, duration = 600) {
+      if (reducedMotion) { el.textContent = to; return; }
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(from + (to - from) * eased);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = to;
+      }
+      requestAnimationFrame(step);
+    }
+
+    function initHeroParallax() {
+      if (reducedMotion || !hasHover) return;
+      const hero = document.querySelector('.hero');
+      if (!hero) return;
+      const leaves = hero.querySelectorAll('.hero-leaf');
+      if (!leaves.length) return;
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        leaves.forEach(leaf => {
+          const depth = parseFloat(leaf.dataset.depth) || 1;
+          leaf.style.transform = `translate(${x * 32 * depth}px, ${y * 32 * depth}px)`;
+        });
+      });
+      hero.addEventListener('mouseleave', () => {
+        leaves.forEach(leaf => leaf.style.transform = '');
+      });
+    }
+
+    function initLogoWiggle() {
+      if (!els.logoMark || reducedMotion) return;
+      els.logoMark.addEventListener('mouseenter', () => {
+        els.logoMark.classList.remove('is-wiggling');
+        void els.logoMark.offsetWidth;
+        els.logoMark.classList.add('is-wiggling');
+        setTimeout(() => els.logoMark.classList.remove('is-wiggling'), 700);
+      });
+    }
+
+    function initTitleStagger() {
+      if (!els.heroTitle || reducedMotion) return;
+      const text = els.heroTitle.textContent;
+      els.heroTitle.textContent = '';
+      els.heroTitle.setAttribute('aria-label', text);
+      const baseDelay = 1100;
+      const perChar = 12;
+      const maxExtra = 350;
+      text.split('').forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'char';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        span.style.setProperty('--cd', `${baseDelay + Math.min(i * perChar, maxExtra)}ms`);
+        els.heroTitle.appendChild(span);
+      });
+    }
+
+    /* =========================================================
+       ТЕСТ НА ТИП КОЖИ
+       ========================================================= */
+    const SKIN_TEST_QUESTIONS = [
+      {
+        question: 'Как кожа ощущается после умывания?',
+        answers: [
+          { text: 'Стянутая, хочется сразу нанести крем', scores: { dry: 2, sensitive: 1 } },
+          { text: 'Комфортно, без стянутости', scores: { normal: 2 } },
+          { text: 'Жирная, блестит через 5 минут', scores: { oily: 2 } },
+          { text: 'Зависит от зоны: лоб жирный, щёки сухие', scores: { combination: 2 } }
+        ]
+      },
+      {
+        question: 'Как кожа выглядит к середине дня?',
+        answers: [
+          { text: 'Сухая, местами шелушится', scores: { dry: 2, sensitive: 1 } },
+          { text: 'Матовый, ровный тон', scores: { normal: 2 } },
+          { text: 'Жирный блеск по всему лицу', scores: { oily: 2 } },
+          { text: 'Блестит только Т-зона (лоб, нос)', scores: { combination: 2 } }
+        ]
+      },
+      {
+        question: 'Как часто кожа реагирует на новые средства?',
+        answers: [
+          { text: 'Часто — покраснения, жжение, зуд', scores: { sensitive: 3 } },
+          { text: 'Иногда, если средство неудачное', scores: { dry: 1, sensitive: 1 } },
+          { text: 'Редко, кожа спокойно переносит новое', scores: { normal: 1, oily: 1 } },
+          { text: 'Практически никогда', scores: { oily: 1, combination: 1 } }
+        ]
+      },
+      {
+        question: 'Насколько заметны поры?',
+        answers: [
+          { text: 'Практически не видны', scores: { dry: 2, normal: 1 } },
+          { text: 'Видны только на носу и лбу', scores: { combination: 2, normal: 1 } },
+          { text: 'Заметны по всему лицу', scores: { oily: 2 } },
+          { text: 'Видны, и часто есть чёрные точки', scores: { oily: 1, combination: 1 } }
+        ]
+      },
+      {
+        question: 'Бывает ли шелушение?',
+        answers: [
+          { text: 'Да, особенно на щеках', scores: { dry: 3 } },
+          { text: 'Иногда зимой', scores: { dry: 1, normal: 1 } },
+          { text: 'Только после воспалений', scores: { combination: 1, oily: 1 } },
+          { text: 'Практически никогда', scores: { normal: 1, oily: 1 } }
+        ]
+      }
+    ];
+
+    const SKIN_TYPE_INFO = {
+      dry: {
+        title: 'Сухая кожа', emoji: '🌾',
+        description: 'Коже не хватает липидов и влаги: она часто стянута, шелушится и реагирует на сухой воздух. Барьер ослаблен, поэтому важно восстанавливать его плотными маслами и мягкими увлажнителями.',
+        tips: [
+          'Ищите в составе масла ши, арганы, облепихи — они восстанавливают липидный барьер',
+          'Алоэ вера и овёс помогут удержать влагу и успокоить шелушение',
+          'Избегайте спиртов и жёстких ПАВ в очищении',
+          'Наносите масла на слегка влажную кожу — так они работают лучше'
+        ]
+      },
+      oily: {
+        title: 'Жирная кожа', emoji: '✨',
+        description: 'Себума вырабатывается больше, чем нужно: кожа блестит, поры расширены, часто появляются воспаления. Задача — не «высушить», а мягко нормализовать выработку жира.',
+        tips: [
+          'Зелёный чай и розмарин — природные антиоксиданты, регулирующие жирность',
+          'Календула и центелла успокоят воспаления и уменьшат покраснения',
+          'Жожоба по составу близок к себуму и помогает нормализовать его выработку',
+          'Не пересушивайте кожу спиртом — это усиливает блеск'
+        ]
+      },
+      combination: {
+        title: 'Комбинированная кожа', emoji: '🌗',
+        description: 'Т-зона (лоб, нос, подбородок) жирнее, а щёки — суше или нормальные. Нужен баланс: одни средства для жирных зон, другие — для сухих.',
+        tips: [
+          'Жожоба — универсальный ингредиент, подходит для обеих зон',
+          'На Т-зону наносите календулу, розмарин и зелёный чай',
+          'На щёки — масло ши, аргану или облепиху',
+          'Используйте разные средства для разных зон лица'
+        ]
+      },
+      sensitive: {
+        title: 'Чувствительная кожа', emoji: '🌸',
+        description: 'Кожа быстро реагирует на новые средства: покраснения, жжение, зуд. Барьер истончён, поэтому нужны максимально мягкие и успокаивающие компоненты.',
+        tips: [
+          'Ромашка и алоэ вера — классические успокаивающие компоненты',
+          'Центелла азиатская ускоряет восстановление и снимает раздражение',
+          'Лаванда успокаивает не только кожу, но и нервную систему',
+          'Всегда тестируйте новое средство на сгибе локтя 24–48 часов'
+        ]
+      },
+      normal: {
+        title: 'Нормальная кожа', emoji: '🌿',
+        description: 'Кожа сбалансирована: нет выраженной сухости или жирности, редко бывают воспаления. Задача — поддерживать баланс и защищать от внешних факторов.',
+        tips: [
+          'Подойдут мягкие масла: жожоба, аргана, облепиха',
+          'Антиоксиданты (зелёный чай, гинкго) защитят от свободных радикалов',
+          'Увлажнение алоэ и ромашкой поддержит барьер',
+          'Не перегружайте кожу — достаточно базового ухода'
+        ]
+      }
+    };
+
+    const skinTestState = { answers: {} };
+
+    function renderSkinTest() {
+      const container = document.getElementById('skin-test-questions');
+      if (!container) return;
+
+      container.innerHTML = SKIN_TEST_QUESTIONS.map((q, qIdx) => `
+        <div class="skin-test__question" data-q="${qIdx}">
+          <h3 class="skin-test__question-title">
+            <span class="skin-test__question-num">${qIdx + 1}</span>
+            ${q.question}
+          </h3>
+          <div class="skin-test__options" role="group" aria-label="${q.question}">
+            ${q.answers.map((a, aIdx) => `
+              <button class="skin-test__option" type="button"
+                      data-q="${qIdx}" data-a="${aIdx}" aria-pressed="false">
+                <span class="skin-test__option-radio" aria-hidden="true"></span>
+                <span>${a.text}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.addEventListener('click', handleSkinTestClick);
+      updateSkinTestProgress();
+    }
+
+    function handleSkinTestClick(e) {
+      const option = e.target.closest('.skin-test__option');
+      if (!option) return;
+
+      const qIdx = Number(option.dataset.q);
+      const aIdx = Number(option.dataset.a);
+      skinTestState.answers[qIdx] = aIdx;
+
+      const question = option.closest('.skin-test__question');
+      question.querySelectorAll('.skin-test__option').forEach(opt => {
+        opt.classList.remove('is-selected');
+        opt.setAttribute('aria-pressed', 'false');
+      });
+      option.classList.add('is-selected');
+      option.setAttribute('aria-pressed', 'true');
+      question.classList.add('is-answered');
+
+      updateSkinTestProgress();
+
+      if (Object.keys(skinTestState.answers).length === SKIN_TEST_QUESTIONS.length) {
+        setTimeout(showSkinTestResult, 350);
+      }
+    }
+
+    function updateSkinTestProgress() {
+      const total = SKIN_TEST_QUESTIONS.length;
+      const answered = Object.keys(skinTestState.answers).length;
+      const percent = Math.round((answered / total) * 100);
+      const fill = document.getElementById('skin-test-progress-fill');
+      const text = document.getElementById('skin-test-progress-text');
+      if (fill) fill.style.width = percent + '%';
+      if (text) text.textContent = `${answered} из ${total}`;
+    }
+
+    function computeSkinTest() {
+      const scores = { dry: 0, oily: 0, combination: 0, sensitive: 0, normal: 0 };
+      Object.entries(skinTestState.answers).forEach(([qIdx, aIdx]) => {
+        const answer = SKIN_TEST_QUESTIONS[Number(qIdx)].answers[Number(aIdx)];
+        Object.entries(answer.scores).forEach(([type, score]) => {
+          scores[type] += score;
+        });
+      });
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const primary = sorted[0][0];
+      const primaryScore = sorted[0][1];
+      const secondary = sorted[1][0];
+      const secondaryScore = sorted[1][1];
+      return {
+        primary,
+        secondary: (primaryScore - secondaryScore) <= 2 ? secondary : null,
+        scores
+      };
+    }
+
+    function showSkinTestResult() {
+      const result = computeSkinTest();
+      const info = SKIN_TYPE_INFO[result.primary];
+      const resultEl = document.getElementById('skin-test-result');
+      const questionsEl = document.getElementById('skin-test-questions');
+      if (!resultEl) return;
+
+      resultEl.innerHTML = `
+        <span class="skin-test__result-badge">
+          <span>${info.emoji}</span>
+          <span>Ваш тип кожи</span>
+        </span>
+        <h3 class="skin-test__result-title">${info.title}</h3>
+        <p class="skin-test__result-desc">${info.description}</p>
+        <ul class="skin-test__result-tips">
+          ${info.tips.map(tip => `<li>${tip}</li>`).join('')}
+        </ul>
+        ${result.secondary ? `
+          <p class="skin-test__result-secondary">
+            <span>Также есть склонность к типу «${SKIN_LABELS[result.secondary]}»</span>
+          </p>
+        ` : ''}
+        <div class="skin-test__result-actions">
+          <button class="btn btn--primary" type="button"
+                  data-action="apply-skin-type" data-skin="${result.primary}">
+            Подобрать ингредиенты →
+          </button>
+          <button class="btn btn--ghost" type="button" data-action="restart-skin-test">
+            Пройти заново
+          </button>
+        </div>
+      `;
+
+      if (questionsEl) questionsEl.hidden = true;
+      resultEl.hidden = false;
+
+      resultEl.querySelector('[data-action="apply-skin-type"]')
+        ?.addEventListener('click', (e) => applySkinTypeFilter(e.currentTarget.dataset.skin));
+      resultEl.querySelector('[data-action="restart-skin-test"]')
+        ?.addEventListener('click', restartSkinTest);
+
+      if (!reducedMotion) {
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (!reducedMotion && typeof burstConfetti === 'function') {
+        setTimeout(() => {
+          const r = resultEl.getBoundingClientRect();
+          if (r.width > 0) burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+        }, 500);
+      }
+    }
+
+    function applySkinTypeFilter(skin) {
+      els.skinFilters.querySelectorAll('.chip').forEach((c) => {
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      const targetChip = els.skinFilters.querySelector(`[data-skin="${skin}"]`);
+      if (targetChip) {
+        targetChip.classList.add('is-active');
+        targetChip.setAttribute('aria-pressed', 'true');
+      }
+      state.skinType = skin;
+      renderIngredients();
+
+      const target = document.getElementById('match');
+      if (target) {
+        const header = document.querySelector('.header');
+        const headerHeight = header ? header.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
+        window.scrollTo({ top: Math.max(top, 0), behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+      showToast(`Показаны ингредиенты для типа «${SKIN_LABELS[skin]}»`);
+    }
+
+    function restartSkinTest() {
+      skinTestState.answers = {};
+      const resultEl = document.getElementById('skin-test-result');
+      const questionsEl = document.getElementById('skin-test-questions');
+      if (resultEl) { resultEl.hidden = true; resultEl.innerHTML = ''; }
+      if (questionsEl) {
+        questionsEl.hidden = false;
+        questionsEl.querySelectorAll('.skin-test__question').forEach(q => {
+          q.classList.remove('is-answered');
+          q.querySelectorAll('.skin-test__option').forEach(opt => {
+            opt.classList.remove('is-selected');
+            opt.setAttribute('aria-pressed', 'false');
+          });
+        });
+      }
+      updateSkinTestProgress();
+
+      const skinTest = document.getElementById('skin-test');
+      if (skinTest) {
+        const header = document.querySelector('.header');
+        const headerHeight = header ? header.offsetHeight : 0;
+        const top = skinTest.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12;
+        window.scrollTo({ top: Math.max(top, 0), behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    function init() {
+      if (els.year) els.year.textContent = String(new Date().getFullYear());
+      initReveal();
+      renderChecklist();
+      updateChecklistProgress();
+      renderIngredients();
+      renderFavorites();
+      renderSkinTest();
+      initTitleStagger();
+      initTheme();
+      initMobileNav();
+      initSkinFilters();
+      initEffectFilters();
+      initGridEvents();
+      initFavoritesEvents();
+      initChecklistEvents();
+      initSmoothScroll();
+      initRipple();
+      initHeroParallax();
+      initLogoWiggle();
+      loadPhotos();
+    }
+
+    init();
+  </script>
+</body>
+</html>
